@@ -1698,6 +1698,23 @@ svg .plot-excluded .data-mark{pointer-events:all}
 /* Plates keep the aspect ratio of their width/height attributes while they load. */
 .plate-open img{height:auto}
 
+/* One reading axis for the chapters (2026-11-30). Text, section titles and closing boxes share one column; the theme
+   block and inline charts break out a little, tables and exhibits a little more, and everything centres on the same
+   line, so a wide window adds even margins instead of an empty right side. Type and measure grow with the window. */
+:root{--report-text:clamp(17px,calc(10.5px + .45vw),19px);--measure:calc(42 * var(--report-text));
+  --figure-width:min(100%,calc(var(--measure) + 7rem));--wide-width:min(100%,64rem)}
+@media (max-width:640px){:root{--report-text:16px}}
+.chapter.story>*,.chapter.story .topic>*{margin-inline:auto}
+.chapter.story>:is(.story-head,.buy-lens,.tools-link,.chapter-links,.toolshelf),
+.chapter.story .topic>:is(.subhead,.body-copy,.topic-close,.chart-links,.chapter-research-sources){max-width:var(--measure)}
+.chapter.story>.chapter-key{max-width:var(--figure-width)}
+.chapter.story .topic>:is(.theme-block,.inline-chart){max-width:var(--figure-width)}
+.chapter.story .topic>:is(.exhibit,.plate,.figure-evidence,.brief-embed),.chapter.story>.lead-exhibit{max-width:var(--wide-width)}
+.chapter.story .story-head h2{max-width:none}
+.chapter.story .story-head p{max-width:none}
+/* A disclosure that opens a wide exhibit keeps its label on the text column. */
+.chapter.story .topic>.figure-evidence>summary{max-width:var(--measure);margin-inline:auto}
+
 html[data-i18n-loading] body { visibility: hidden; }
 #language-toggle { flex: none; }
 html[lang="en"] {
