@@ -1,0 +1,80 @@
+
+/* Card export (2026-12-11): 「下載圖片」 and 「列印這張」 on the cards of 數據與工具. The control sits with the card's
+   own title actions; the classes below exist only while one card is being captured or printed. */
+.cx-tools{position:relative;z-index:2;display:inline-flex;vertical-align:middle;margin-inline-start:2px;
+  font:600 13px/1.3 var(--sans);letter-spacing:normal;text-transform:none}
+/* Open: above sticky table heads (z-index 3-4) and below the masthead (8). */
+.cx-tools.is-open{z-index:7}
+.cx-toggle{display:inline-grid;place-items:center;width:26px;height:26px;border:0;border-radius:4px;
+  background:none;color:#42675c;padding:0;cursor:pointer}
+.cx-icon{display:block;position:relative;width:15px;height:15px;forced-color-adjust:none}
+.cx-icon::before{content:"";position:absolute;inset:0;background:currentColor;
+  clip-path:polygon(45% 12%,55% 12%,55% 51%,70% 36%,77% 43%,50% 70%,23% 43%,30% 36%,45% 51%)}
+.cx-icon::after{content:"";position:absolute;bottom:1px;left:1px;right:1px;height:3px;border:1.5px solid currentColor;border-top:0}
+@media (forced-colors:active){.cx-icon{color:ButtonText}}
+.cx-toggle:is(:hover,[aria-expanded=true]){background:#1f615518;color:#165d53}
+.cx-toggle[aria-busy=true]{cursor:progress;opacity:.55}
+.cx-menu{position:absolute;top:calc(100% + 4px);left:0;z-index:30;display:grid;gap:1px;padding:4px;min-width:max-content;
+  background:var(--white,#fffefa);border:1px solid #b9c9bc;border-radius:5px;box-shadow:0 6px 18px #12342d29}
+.cx-menu.is-end{left:auto;right:0}
+.cx-menu.is-above{top:auto;bottom:calc(100% + 4px)}
+.cx-item{display:block;width:100%;border:0;border-radius:3px;background:none;padding:6px 10px;text-align:left;
+  font:inherit;color:var(--ink,#182925);white-space:nowrap;cursor:pointer}
+.cx-item:hover{background:#1f615514}
+:is(.cx-toggle,.cx-item):focus-visible{outline:2px solid #2e7a66;outline-offset:1px}
+.g-stance-controls>.cx-tools,.matrix-controls>.cx-tools{align-self:center;margin-inline-start:auto}
+/* No PNG in this browser: a short message, 「列印這張」 and 關閉 (no picture of the card, which holds its markup). */
+.cx-dialog .cx-fallback-text{margin:0;max-width:34em}
+.cx-dialog .cx-fallback-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+
+/* Capture: the card laid out off screen at the export width, controls hidden, folds and scroll boxes opened. */
+@media screen{.cx-stage{position:fixed!important;left:-40000px!important;top:0!important;z-index:-1!important;
+  width:var(--cx-w)!important;min-width:0!important;max-width:none!important;margin:0!important;transform:none!important}}
+.cx-capture{box-sizing:border-box}
+.cx-capture :is(.cx-tools,.copy-chart-link,.panel-head,.view-caption,.chart-toolbar,.controls,.chart-options,.chart-links,
+  .chart-filters,.path-picker,.lead-return,.note-ref,.ux4-more,.ux-list-toggle,.ux-rows-toggle,.dot-more,.g-controls,
+  .g-select,.g-matrix-hint,.g-distribution-open,.g-row-pin,.g-arrow,.g-fold-chevron,a[href^="#consensus-"],
+  select,input,textarea){display:none!important}
+.cx-capture .dot-summary-row .dot-value{visibility:hidden}
+[data-cx-card=rank].cx-capture :is(#g-metric,.g-scatter),[data-cx-card=scatter].cx-capture>h4,
+[data-cx-card=matrix].cx-capture>h3,[data-cx-card=theme].cx-capture>h3{display:none!important}
+[data-cx-card=rank].cx-capture .g-comparison{display:block!important}
+.cx-capture:is([data-cx-card=scatter],[data-cx-card=stance],[data-cx-card=jpm]){padding:16px 18px!important;background:var(--white,#fffefa)}
+.cx-capture .cx-uncap{max-height:none!important;max-width:none!important;overflow:visible!important}
+.cx-capture .cx-unstick{position:relative!important;top:auto!important;left:auto!important}
+.cx-capture .g-matrix-frame::after,.cx-capture .g-matrix .g-rowhead::after{display:none!important}
+.cx-expand :is(table.ux4-capped>tbody>tr.ux4-row-extra,.ux-rows-limited tr.ux-row-more){display:table-row!important}
+.cx-expand :is(.dot-row.is-folded,.dot-group.is-collapsible .dot-row){display:grid!important}
+.cx-expand .dot-fold{display:none!important}
+.cx-expand .dot-group.ux-list-folded,.cx-expand .g-rank-fold-body[hidden]{display:block!important}
+.cx-head{margin:0 0 12px;padding:0 0 9px;border-bottom:2px solid #284c49;color:var(--ink,#182925)}
+.cx-title{font:700 21px/1.3 var(--serif,serif)}
+.cx-caption{margin-top:3px;font:600 13px/1.45 var(--sans);color:var(--muted,#4b615a)}
+.cx-note{margin:10px 0 0;font:12px/1.45 var(--sans);color:var(--muted,#4b615a)}
+.cx-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;margin:14px 0 0;padding:8px 0 0;
+  border-top:1px solid var(--line,#d9e2d9);font:11.5px/1.4 var(--sans);color:var(--muted,#4b615a)}
+.cx-foot b{color:var(--ink,#182925)}
+/* A table printed in groups of columns (.cx-sheet, the card's print-only copy): each group keeps its natural width. */
+.cx-sheet .cx-chunk table{min-width:0!important}
+.cx-chunk-label{margin:0 0 6px;font:600 12.5px/1.4 var(--sans);color:var(--muted,#4b615a)}
+.cx-chunk+.cx-chunk{margin-top:14px}
+
+/* 列印這張: only the marked card and the boxes around it print; the rest of the page is left as it was. */
+@media print{
+  .cx-tools,.cx-holder{display:none!important}
+  body.cx-printing{background:none!important}
+  body.cx-printing :not(.cx-path,.cx-print-target,.cx-print-target *){display:none!important}
+  body.cx-printing .cx-path{display:block!important;position:static!important;margin:0!important;padding:0!important;
+    border:0!important;width:auto!important;max-width:none!important;min-height:0!important;background:none!important;
+    box-shadow:none!important;overflow:visible!important;break-before:auto!important;break-after:auto!important}
+  body.cx-printing .cx-print-target{position:static!important;width:var(--cx-w)!important;min-width:0!important;
+    max-width:none!important;margin:0!important;zoom:var(--cx-zoom,1);break-inside:avoid}
+  body.cx-printing.cx-flow .cx-print-target{break-inside:auto}
+  /* Column groups: each starts a page; rows run on across pages under the repeated header rows. */
+  body.cx-printing .cx-chunk+.cx-chunk{break-before:page;margin-top:0}
+  body.cx-printing .cx-chunk-label{break-after:avoid}
+  body.cx-printing .cx-chunk thead{display:table-header-group!important}
+  body.cx-printing .cx-chunk :is(thead,thead>tr,.cx-unstick){position:static!important}
+  body.cx-printing .cx-chunk tr{break-inside:avoid}
+  body.cx-printing :is(.cx-print-target,.cx-print-target *){-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
