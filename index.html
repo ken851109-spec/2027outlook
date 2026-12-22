@@ -129,6 +129,7 @@ td[data-tone]{background:var(--cell-bg);color:var(--ink);font-weight:720}
 .empty{padding:20px 4px;font-size:13px;color:var(--muted)}
 footer{padding:16px var(--gutter);display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--muted)}
 .noscript{margin-left:var(--rail);padding:10px var(--gutter)}
+@media(scripting:none){.consensus-rank-hint{display:none}}
 @media(max-width:1180px){:root{--rail:176px;--gutter:clamp(22px,3.2vw,43px)}.rail{padding-inline:10px}.hero{grid-template-columns:1.18fr .82fr;gap:24px}.hero h1{font-size:clamp(31px,5vw,64px)}}
 @media(max-width:970px){.depth span{display:none}.grid.two,.grid.two-wide{grid-template-columns:minmax(0,1fr)}.panel{max-width:100%}.hero{padding-block:43px}.hero h1{font-size:clamp(32px,5.4vw,58px)}}
 @media(max-width:760px){
@@ -1139,7 +1140,7 @@ svg .data-mark.is-excluded.reference-mark{fill:#fffefa;stroke-width:2}
 #toc .toc-appendix{margin-top:10px;border-top:1px solid #cbd4ce;padding-top:8px}
 #toc .toc-appendix+.toc-chapter{margin-top:2px}
 
-/* Cover: 本期重點 and the row of consensus numbers. */
+/* Cover credits and 本期重點. */
 .cover-copy .cover-byline{margin:12px 0 0;font-size:13px;letter-spacing:.06em;color:#4e6662}
 .cover-byline b{font-weight:700;color:#244b45;margin-left:4px}
 .highlights{margin:6px 0 0;border-top:2px solid #183c3c;padding-top:20px}
@@ -1156,17 +1157,6 @@ svg .data-mark.is-excluded.reference-mark{fill:#fffefa;stroke-width:2}
 .highlight-thesis{display:block;font:670 clamp(17px,1.35vw,20px)/1.5 var(--serif);color:#163c39;text-wrap:pretty}
 .highlight-support{margin:7px 0 0;font-size:14.5px;line-height:1.75;color:#41575a;text-wrap:pretty}
 .highlight .note-ref{position:relative;z-index:1}
-.consensus-strip{margin:26px 0 4px}
-.consensus-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:0 0 10px;font:670 19px/1.3 var(--serif);color:#173d3c}
-.consensus-title small{font:500 13px/1.3 var(--sans);color:#4b615a}
-.consensus-strip .g-focus-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
-.consensus-strip .g-focus-card{display:grid;align-content:start;gap:3px;min-width:0;padding:10px 11px 9px;border:1px solid #cdd8d0;
-  border-radius:4px;background:#fffefa;color:#193a38;text-decoration:none;font-variant-numeric:tabular-nums}
-.consensus-strip .g-focus-card:hover{border-color:#8a5329;background:#fcf8ed}
-.consensus-strip .g-focus-name{font-size:12px;font-weight:700;line-height:1.35;color:#455f5a;min-height:2.7em}
-.consensus-strip .g-focus-value{font:650 clamp(20px,1.65vw,25px)/1.1 Georgia,var(--serif);letter-spacing:-.02em;text-align:left}
-.consensus-strip .g-focus-meta{font-size:11px;color:#4b615a}
-.consensus-note{margin:8px 0 0;font-size:12px;color:#4b615a}
 
 /* Chapters: a reading column, figures slightly wider. */
 .story .chapter-number{font-size:1.15em}
@@ -1195,21 +1185,6 @@ svg .data-mark.is-excluded.reference-mark{fill:#fffefa;stroke-width:2}
 .theme-static-bars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:5px 10px;align-items:center}
 .theme-static-bars li{display:contents}
 .theme-static-bars i{display:block;height:9px;width:var(--w);background:#6d8f85;border-radius:2px}
-.theme-curve{margin:0;position:relative}
-.theme-block .g-curve.is-large{--plot:112px}
-/* The outermost counts open toward the middle, so they stay inside the plot at any width. */
-.theme-block .g-curve-node:nth-child(2) b{left:-4px;transform:none}
-.theme-block .g-curve-node:last-child b{left:auto;right:-4px;transform:none}
-/* audit-14: a soft halo in the block's colour (not a box) keeps the counts readable where the curve passes behind them. */
-.theme-block .g-curve-node b{padding:0 1px;background:none;
-  text-shadow:0 0 2px #f2f4ee,0 0 3px #f2f4ee,0 0 4px #f2f4ee,0 0 6px #f2f4ee}
-.theme-hits{position:absolute;inset:0 0 auto 0;height:calc(var(--plot) + 30px);display:grid}
-.g-curve:has(.theme-hits){position:relative}
-.theme-hit{display:block;min-width:0;border-radius:3px}
-.theme-hit:hover,.theme-hit:focus-visible{background:#24664e14}
-.g-bar-label{position:relative}
-.theme-bar-hit{position:absolute;inset:-3px -6px}
-.theme-curve figcaption{margin-top:8px}
 .theme-cd{display:grid;gap:6px;margin:12px 0 4px}
 .theme-cd>div{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px;align-items:baseline}
 .theme-cd dt{font-size:12px;font-weight:750;color:#8a5329}
@@ -1271,7 +1246,6 @@ svg .data-mark.is-excluded.reference-mark{fill:#fffefa;stroke-width:2}
 #endnotes.appendix-block>h2{font:670 clamp(23px,2.3vw,32px)/1.2 var(--serif);margin:0 0 12px;color:#193a38}
 
 @media (min-width:1250px){.highlight-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:1180px){.consensus-strip .g-focus-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:900px){
   .highlight-list{grid-template-columns:minmax(0,1fr)}
   .interactive-ready #toc .toc-chapter:not(.toc-appendix) .toc-subs{display:none}
@@ -1281,8 +1255,6 @@ svg .data-mark.is-excluded.reference-mark{fill:#fffefa;stroke-width:2}
 }
 @media (max-width:640px){
   :root{--report-text:16px}
-  .consensus-strip .g-focus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .consensus-strip .g-focus-name{min-height:0}
   .highlight{padding-right:0}
   .highlight-support{font-size:14px}
   .theme-block{padding-inline:10px}
@@ -1328,6 +1300,198 @@ svg .plot-excluded .data-mark{pointer-events:all}
 .chapter.story .story-head p{max-width:none}
 /* A disclosure that opens a wide exhibit keeps its label on the text column. */
 .chapter.story .topic>.figure-evidence>summary{max-width:var(--measure);margin-inline:auto}
+
+/* Opening comparisons */
+#overview .g-cover .cover-dek{max-width:32em;line-height:1.45}
+.cover-claim{display:block;color:var(--ink-soft);font-size:.9em}
+.cover-headline{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;margin:3px 0 13px}
+.cover-median{color:var(--green);font:660 clamp(45px,5vw,78px)/1.02 var(--sans);letter-spacing:-.008em;font-variant-numeric:tabular-nums}
+.cover-baseline{display:grid;font:530 13px/1.5 var(--sans);color:var(--muted)}
+.cover-baseline b{color:var(--ink)}
+.cover-post{display:flex;align-items:center;gap:4px 13px;flex-wrap:wrap;color:var(--ink-soft);font:600 13px/1.38 var(--sans)}
+.cover-change{display:inline-flex;align-items:center;gap:10px}
+.cover-endpoint{display:grid;align-content:center;gap:1px;min-height:44px;padding:0 2px;border:0;background:none;
+  color:var(--ink);text-align:left;font:inherit;font-variant-numeric:tabular-nums}
+.cover-endpoint small{font-size:.92em;font-weight:500;color:var(--muted)}
+.cover-endpoint b{color:var(--teal);font-size:1.2em;border-bottom:1px dotted #7aa19d}
+.cover-endpoint:is(:hover,:focus-visible,[aria-pressed=true]) b{color:var(--green);border-bottom-style:solid;background:var(--active)}
+.endpoint-gap{display:grid;gap:4px;color:var(--ink-soft);white-space:nowrap;text-align:center}
+.endpoint-gap i{height:1px;min-width:40px;position:relative;background:#86a3a2}
+.endpoint-gap i::after{content:"";position:absolute;right:0;top:-2px;width:5px;height:5px;border-right:1px solid #527878;border-top:1px solid #527878;transform:rotate(45deg)}
+.overview-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#overview :is(.consensus-strip,.stance-overview){margin:0;padding:13px 0 11px;border-top:1px solid var(--line)}
+#overview .consensus-strip{padding-block:8px 5px}
+.overview-section-head{display:flex;align-items:baseline;gap:3px 13px;flex-wrap:wrap;margin-bottom:7px}
+.consensus-strip .overview-section-head{margin-bottom:4px}
+#overview .overview-section-head h2{margin:0;color:var(--ink);font:720 clamp(18px,1.55vw,24px)/1.22 var(--serif)}
+#overview .overview-section-head p{margin:0;color:var(--muted);font:500 13px/1.35 var(--sans)}
+.consensus-panels,.stance-overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:23px}
+.consensus-panels{grid-template-rows:repeat(8,auto)}
+.consensus-panel{display:grid;grid-template-rows:subgrid;grid-row:span 8;min-width:0;
+  --consensus-columns:minmax(64px,1fr) min(40%,calc(100% - 278px)) minmax(106px,22%) minmax(78px,13%)}
+.consensus-panel h3{color:var(--green);font:700 13px/1.3 var(--sans);margin:7px 0 0}
+.consensus-reading{margin:2px 0 4px;color:var(--ink);font:500 15px/1.38 var(--sans);font-variant-numeric:tabular-nums;text-wrap:pretty}
+html:lang(en) .consensus-reading span + span{margin-inline-start:.28em}
+.consensus-panel-head,#overview .consensus-panel .g-focus-static{
+  display:grid;grid-template-columns:var(--consensus-columns);align-items:center;column-gap:10px}
+.consensus-panel-head{height:18px}
+.consensus-axis{grid-column:2;position:relative;height:100%;font:500 12px/1.2 var(--sans);color:var(--muted);white-space:nowrap}
+.consensus-axis span{position:absolute;bottom:0;transform:translateX(-50%);padding-bottom:3px}
+#overview .consensus-panel .g-focus-static{position:relative;min-height:33px;border-top:1px solid var(--line-faint);padding:0;
+  color:var(--ink);font:500 12px/1.25 var(--sans);text-decoration:none;font-variant-numeric:tabular-nums}
+#overview .consensus-panel .g-focus-static:is(:hover,:focus-visible),.stance-overview-row:is(:hover,:focus-visible){background:var(--active)}
+#overview :is(.g-focus-static,.stance-overview-row):focus-visible{outline:2px solid #8a5329;outline-offset:2px;z-index:1}
+.consensus-name{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 6px}
+.consensus-name .g-focus-name{display:inline;overflow:visible;font-size:12px;font-weight:680}
+.consensus-name :is(.g-focus-meta,.consensus-short-count){font-size:12px;color:var(--muted)}
+.consensus-short-count{display:none}
+html:lang(en) .consensus-name .g-focus-meta{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html:lang(en) .consensus-short-count{display:inline}
+.consensus-values,.consensus-delta{justify-self:end;white-space:nowrap;text-align:right}
+.consensus-values .g-focus-value{display:inline;font-size:14px;font-weight:700;color:var(--green);letter-spacing:0}
+.consensus-delta{font-weight:650}
+.consensus-delta:has(small){display:grid;justify-items:end;gap:2px}
+.consensus-delta small{display:block;color:var(--muted);font:500 12px/1.2 var(--sans)}
+.consensus-now{color:var(--muted)}
+.consensus-track{display:block;width:100%;min-width:0;height:33px;overflow:visible}
+.track-grid{stroke:#dce0d7;stroke-width:1;vector-effect:non-scaling-stroke}
+.track-range,.track-cap{stroke:#587a70;stroke-width:1.25;stroke-linecap:round}
+.track-iqr{fill:#c1ddd2}
+.track-current{fill:var(--paper);stroke:#9c6018;stroke-width:1.75}
+.track-median{stroke:#16534a;stroke-width:3.5;stroke-linecap:round}
+.consensus-key,.stance-overview-key{display:flex;flex-wrap:wrap;gap:2px 15px;margin:5px 0 2px;color:var(--muted);font-size:12px;line-height:1.4}
+.consensus-key > span,.stance-overview-key > span{display:inline-flex;align-items:center;gap:5px}
+.consensus-key i,.stance-overview-key i{display:inline-block;flex:none;background:var(--tone)}
+.consensus-key .key-current{width:9px;height:9px;border:1.5px solid #9c6018;border-radius:50%}
+.consensus-key .key-median{width:3px;height:12px;background:#16534a;border-radius:1px}
+.consensus-key .key-iqr{width:14px;height:9px;background:#c1ddd2;border-radius:3px}
+.consensus-key .key-range{width:14px;height:7px;border-inline:1px solid #587a70;background:linear-gradient(#587a70,#587a70) center/100% 1px no-repeat}
+#overview .consensus-note{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.4}
+.stance-overview-grid{grid-auto-flow:column;grid-template-rows:repeat(var(--stance-rows),auto)}
+.stance-overview-row{position:relative;display:grid;grid-template-columns:94px minmax(0,1fr) 115px;
+  align-items:center;min-height:29px;gap:7px;border-top:1px solid var(--line-faint);color:var(--ink);
+  text-decoration:none;font:550 12px/1.35 var(--sans);white-space:nowrap;font-variant-numeric:tabular-nums}
+.stance-overview-name small{font:500 12px/1.35 var(--sans);color:var(--muted)}
+.stance-overview-summary{text-align:right;color:var(--muted)}
+.stance-overview-summary b{font-weight:700}
+.stance-overview-summary[data-concentrated]{color:var(--green);font-weight:700}
+.stance-overview-key i{width:7px;height:7px;border-radius:50%}
+.stance-overview-key i + i{margin-left:-3px}
+.stance-tie-short,.stance-compact-count{display:none}
+[data-tone=cool],[data-tone=cat-1]{--tone:var(--opinion-ink);--tone-text:#fff}
+[data-tone=neutral],[data-tone=cat-2],[data-tone=warm-light],[data-tone=cat-3]{--tone:var(--opinion-ink);--tone-text:#080e12}
+[data-tone=warm],[data-tone=cat-4]{--tone:var(--opinion-ink);--tone-text:#fff}
+.stance-stack{display:flex;min-width:0;width:100%;gap:1px;font-variant-numeric:tabular-nums}
+.stance-segment{flex:var(--votes) 1 0;min-width:0;display:grid;place-items:center;height:18px;background:var(--tone);
+  color:var(--tone-text);border-radius:2px;container-type:inline-size}
+.stance-segment b{display:none;font:700 12px/1 var(--sans)}
+@container (min-width:6px){.stance-overview-row .stance-segment b{display:block}}
+@container (min-width:18px){.theme-curve .stance-segment b{display:block}}
+.theme-curve{margin:0}
+.theme-curve .stance-segment{height:23px}
+.theme-curve .g-theme-legend{margin-top:6px}
+.theme-hit{min-height:24px;min-width:0;overflow-wrap:anywhere;border-radius:2px;padding:2px 1px}
+.theme-hit:is(:hover,:focus-visible){background:var(--active)}
+.g-theme .theme-curve{position:relative;z-index:2}
+@media screen and (max-width:1180px){
+  .consensus-panels,.stance-overview-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-auto-flow:row}
+  .consensus-panels{gap:12px}
+  .consensus-panel:nth-child(2) .consensus-panel-head{display:none}
+  .consensus-panel{grid-template-rows:auto;grid-row:auto}
+  .stance-overview-row{min-height:44px}
+}
+@media screen and (max-width:820px){
+  .consensus-panel{grid-template-rows:auto;grid-row:auto;--consensus-columns:minmax(0,1fr) max-content max-content}
+  .consensus-axis{grid-column:1/-1}
+  #overview .consensus-panel .g-focus-static{min-height:53px;grid-template-areas:"name values delta" "track track track";row-gap:0;padding:3px 0 0}
+  .consensus-name{grid-area:name}
+  .consensus-values{grid-area:values}
+  .consensus-delta{grid-area:delta;min-width:55px}
+  .consensus-track{grid-area:track}
+}
+@media screen and (max-width:500px){
+  /* Fixed side columns keep all fourteen bars on one start and end. The leading segment already names the camp. */
+  .stance-overview-row{grid-template-columns:86px minmax(0,1fr) 52px;gap:3px}
+  .stance-overview-summary > span:not([class]){display:none}
+  .stance-tie-prefix,.stance-tie-long,.stance-full-count{display:none}
+  .stance-tie-short,.stance-compact-count{display:inline}
+}
+@media screen and (max-width:430px){
+  .cover-headline{column-gap:11px}
+  .cover-post{column-gap:8px}
+}
+@media screen and (min-width:1100px) and (max-height:820px){
+  .consensus-panel h3{margin-top:1px}
+  #overview :is(.consensus-strip,.stance-overview){padding-block:8px 6px}
+  .stance-overview-row{min-height:24px}
+}
+
+#workbench{overflow-anchor:none}
+.workbench-charts[hidden]{display:none}
+.workbench-tabbed .workbench-toolbar{
+  position:sticky;top:var(--mast);z-index:4;background:var(--paper);
+  border-block:1px solid var(--line);padding:5px 0;box-shadow:0 3px 5px #193a380d
+}
+.workbench-tabbed .workbench-nav{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:0;
+}
+.workbench-tabbed [role="tab"]{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  min-height:36px;padding:4px 9px;border:1px solid transparent;border-radius:4px;
+  color:#245952;text-decoration:none;
+}
+.workbench-tabbed [role="tab"]:is(:hover,:focus-visible){background:#e5ece7}
+.workbench-tabbed [role="tab"][aria-selected="true"]{
+  background:#e3ede6;border-color:#8fa99b;box-shadow:inset 0 -3px #956320;color:#193a38
+}
+.workbench-tabbed :is(a,[tabindex]):focus-visible{outline-offset:-2px}
+.workbench-tab-count{white-space:nowrap;font-weight:500;font-size:11px}
+.workbench-charts{
+  display:flex;align-items:center;gap:4px 12px;overflow:auto;
+  padding:4px 8px 0;border-top:1px solid var(--line);margin-top:5px;font-size:12px;
+  scrollbar-width:thin;
+}
+.workbench-charts a{flex:none;padding-block:3px}
+#workbench .workbench[hidden="until-found"]{
+  /* Preserve native Find. The report's general [hidden] rule uses display:none. */
+  display:block!important;content-visibility:hidden;margin:0;padding:0;border:0;
+}
+.workbench-tabbed .workbench[id],.workbench-tabbed .workbench [id]{
+  scroll-margin-top:var(--workbench-toolbar-height,0px)
+}
+#workbench .workbench-static-charts{margin:0;padding-inline-start:1.2em;font-size:13px}
+.workbench-tabbed .workbench-static-charts{display:none}
+
+@media screen and (min-width:1360px){
+  #tools-macro > .grid.two{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  /* These two tables have more columns than half the page can show. */
+  #tools-macro > .grid.two > .panel:is([data-chart="gdp"],[data-chart="macroData"]){grid-column:1/-1}
+}
+#methods,#endnotes{container-type:inline-size}
+@container (min-width:1000px){
+  #endnotes > ol,#forecast-methods > dl{columns:2;column-gap:24px}
+  #endnotes > ol{column-gap:48px;line-height:1.4}
+  #endnotes li{padding-block:0}
+  #forecast-methods > dl,#forecast-methods dd p{font-size:13px;line-height:1.45}
+  #forecast-methods dd{margin-bottom:8px}
+  #forecast-methods > dl > div{break-inside:avoid}
+}
+@media(max-width:900px){
+  .workbench-tabbed .workbench-toolbar{top:var(--chrome,46px)}
+  .workbench-tabbed .workbench-nav{
+    display:flex;flex-wrap:nowrap;overflow:auto;scrollbar-width:thin;
+  }
+  .workbench-tabbed [role="tab"]{flex:none;min-height:42px}
+  .workbench-charts a{padding-block:7px}
+}
+@media print{
+  #workbench .workbench-toolbar,.workbench-tabbed .workbench-static-charts{display:none!important}
+  body:not(.cx-printing) #workbench .workbench[hidden]{
+    display:block!important;content-visibility:visible!important;
+    margin:22px 0 0;padding-top:16px;border-top:1px solid #b9c8c0
+  }
+  #methods,#endnotes{container-type:normal}
+}
 
 html[data-i18n-loading] body { visibility: hidden; }
 #language-toggle { flex: none; }
@@ -1485,9 +1649,23 @@ const outlookCompat=(()=>{
       setTimeout(()=>{
         if(delivered)return;
         if(document.hidden){verify();return;}
-        probe.disconnect();locked=useStatic=true;
-        document.documentElement.classList.add('prefer-inflow');
-        document.dispatchEvent(new Event('outlook:static'));
+        // Notifications arrive with a drawn frame, and a busy computer can take longer than this to draw
+        // its first one. Give up only after several frames without a report, or if no frame ever comes.
+        let frames=0,settled=false;
+        const limit=setTimeout(decide,6000);
+        function decide(){
+          if(settled)return;
+          settled=true;clearTimeout(limit);
+          if(delivered)return;
+          if(document.hidden){verify();return;}
+          probe.disconnect();locked=useStatic=true;
+          document.documentElement.classList.add('prefer-inflow');
+          document.dispatchEvent(new Event('outlook:static'));
+        }
+        requestAnimationFrame(function drawn(){
+          if(delivered||++frames===6)setTimeout(decide,50);
+          else requestAnimationFrame(drawn);
+        });
       },1250);
     }
     document.addEventListener('DOMContentLoaded',verify,{once:true});
@@ -1659,7 +1837,7 @@ const outlookCompat=(()=>{
   window.addEventListener('beforeprint',()=>reveal(document));
 })();
 </script>
-<script type="application/json" id="i18n-en" data-available="true" data-src="i18n-en.6f69c3d8.json"></script><script>/* Shared dictionary lookup and reversible DOM translation. The offline and public editions embed the English
+<script type="application/json" id="i18n-en" data-available="true" data-src="i18n-en.e5818a24.json"></script><script>/* Shared dictionary lookup and reversible DOM translation. The offline and public editions embed the English
    dictionary and patterns (#i18n-en, #i18n-patterns). The Pages edition names a separate file instead
    (#i18n-en[data-src], i18n-en.<hash>.json), fetched when English is first requested and kept in memory. Each request
    has its own deadline (DEADLINE); a request that fails or runs out of time leaves nothing in flight, so the next EN
@@ -2587,18 +2765,6 @@ main .chapter{max-width:1310px}
 .curve-read b{color:var(--ink);font-weight:650;font-size:13px}
 .curve-read span+span{border-left:1px solid var(--line);padding-left:9px}
 .curve-change{color:var(--green);font-weight:640}
-#overview .consensus-strip{padding:21px 0 18px;margin:0;border:0}
-#overview .consensus-title{color:var(--ink);font-size:18px;margin:0 0 17px}
-#overview .consensus-title small{font:460 12.5px var(--sans);color:var(--muted)}
-.consensus-strip .g-focus-grid{gap:0}
-#overview .consensus-strip .g-focus-card{padding:0 10px 0 clamp(9px,1.1vw,18px);border:0;border-left:1px solid var(--line);border-radius:0;background:none;color:var(--ink);gap:3px;transition:background .2s}
-#overview .consensus-strip .g-focus-card:first-child{border-left:0;padding-left:0}
-#overview .consensus-strip .g-focus-card:hover{background:var(--active)}
-#overview .consensus-strip .g-focus-name{font:580 12px/1.4 var(--sans);min-height:0;color:var(--muted)}
-.g-focus-static .g-focus-name::after{content:" ↗";font-weight:600;font-size:11px;color:var(--teal)}
-#overview .consensus-strip .g-focus-value{font:640 clamp(20px,1.7vw,27px)/1.28 var(--sans);color:var(--ink);letter-spacing:-.045em;align-self:end}
-#overview .consensus-strip .g-focus-meta{font-size:12px;font-weight:490;color:var(--muted)}
-#overview .consensus-note{margin:14px 0 0;color:var(--muted)}
 
 /* Narrative rail: preserve natural document order and never snap or consume scroll. */
 #highlights{border-top:1px solid var(--line);margin-top:0;padding-top:28px}
@@ -2726,8 +2892,6 @@ html[lang=en] .fi-signature small{letter-spacing:0}
   .cover-spread{gap:18px}.curve-read span:last-child{border:0;padding-left:3px}
 }
 @media(max-width:1160px){
-  .consensus-strip .g-focus-grid{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:17px}
-  #overview .consensus-strip .g-focus-card:nth-child(4n+1){border-left:0;padding-left:0}
 }
 @media(max-width:900px){
   :root{--rail:0px;--mast:52px;--chrome:46px;--gutter:clamp(18px,4.2vw,35px)}
@@ -2792,12 +2956,6 @@ html[lang=en] .fi-signature small{letter-spacing:0}
   .mast .brand .fi-signature>span{font-size:17px;letter-spacing:-.5px}.mast .brand .fi-signature svg{width:22px}
   html[lang=en] .mast .depth a{font-size:11px;line-height:1.12;padding:1px 3px 0}
   .mast .depth a{font-size:11px;line-height:1.2;text-wrap:balance;white-space:normal;min-height:45px}
-  #overview .consensus-strip .g-focus-card{padding-inline:10px 2px}
-  #overview .consensus-strip .g-focus-value{font-size:clamp(17px,4.85vw,22px)}
-  #overview .consensus-strip .g-focus-name{font-size:11px;min-height:2.7em}
-  .g-focus-static .g-focus-name::after{display:none}
-  #overview .consensus-strip .g-focus-meta{font-size:11px}
-  #overview .consensus-note{font-size:11px;line-height:1.5}
   #highlights{padding-top:20px}#highlights>h2{margin-bottom:10px;font-size:24px}
   .chapter.story>.story-head h2,.appendix .story-head h2{font-size:30px;line-height:1.36}
   .chapter.story>.story-head>p{font-size:16px}
@@ -2855,9 +3013,6 @@ html[lang=en] .fi-signature small{letter-spacing:0}
 #overview .cover-spread{padding-top:clamp(23px,2.48vw,43px);padding-bottom:clamp(23px,2.2vw,37px)}
 #overview .g-cover h1 em{font-feature-settings:"tnum" 0}
 #g-consensus .g-focus-card::after{display:none}
-#overview .consensus-strip .g-focus-card{grid-template-rows:1fr auto auto}
-#overview .consensus-strip .g-focus-name{max-width:100%;overflow-wrap:anywhere}
-#overview .consensus-strip .g-focus-card:hover .g-focus-value{color:var(--teal)}
 /* Stable in the static report, desktop rail and touch menu. No counter
    scope is added or removed when the active chapter changes its layout. */
 #toc .toc-chapter>a[data-nav-number]::before{
@@ -2957,7 +3112,6 @@ html[lang=en] .fi-signature small{letter-spacing:0}
   .period-lens{padding:9px}
 }
 @media(max-width:600px){
-  #overview .consensus-strip .g-focus-card{padding-left:7px}
   #overview .g-cover h1 em{font-feature-settings:normal}
   .chart:has(.has-lens)>.stat-board .stat-cells{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
   .chart:has(.has-lens)>.stat-board .stat-cell b{font-size:clamp(13px,3.9vw,18px);word-break:normal}
@@ -3004,18 +3158,11 @@ html[lang=en] .fi-signature small{letter-spacing:0}
 .matched-path .paired-scroll :is(td,th):first-child{white-space:normal;text-align:left}
 .chapter .lead-reading .matched-path tr:hover td{background:var(--active)}
 @media(max-width:600px){
-  #overview .consensus-strip .g-focus-name,#overview .consensus-strip .g-focus-meta{font-size:12px}
-  #overview .consensus-strip .g-focus-value{font-size:20px;letter-spacing:-.05em}
-  #overview .consensus-strip .g-focus-card{padding:2px 3px 3px 8px}
-  #overview .consensus-title small{font-size:12px}
   .paired-title strong{font-size:15px}
   .paired-result{margin:6px 0 10px}
   .matched-path{margin:18px 0 0;padding:17px 0 0}
 }
 @media(max-width:360px){
-  .consensus-strip .g-focus-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
-  #overview .consensus-strip .g-focus-card:nth-child(odd){padding-left:0;border:0}
-  #overview .consensus-strip .g-focus-name{min-height:0}
 }
 @media(max-width:1100px) and (min-width:901px){
   #toc .toc-chapter>a{font-size:12.5px;padding-left:7px}
@@ -3143,11 +3290,6 @@ body:has(.passage-notes[open]){overflow:hidden}
 .scroll-essay.has-story .essay-step>p,
 .chapter.story .scroll-essay.has-story .essay-step>p.body-copy,.highlight .highlight-support{margin:10px 0 0;padding:0;max-width:none;line-height:1.89;font-size:clamp(15.8px,1.19vw,18px);font-weight:430;color:#2a4250;text-wrap:pretty;letter-spacing:.002em}
 html[lang=en] :is(.scroll-essay.has-story .essay-step>p,.highlight .highlight-support){line-height:1.65;letter-spacing:-.006em}
-@media(min-width:821px) {
- .scroll-essay.has-story.image-first:not(.story-static){grid-template-columns:minmax(0,1.07fr) minmax(0,1fr)}
- .scroll-essay.image-first:not(.story-static)>.essay-steps{grid-column:2}
- .scroll-essay.image-first:not(.story-static)>.sticky-frame{grid-column:1}
-}
 .scroll-essay{--deck-height:clamp(330px,calc(min(32svh,305px) + 171px),480px)}
 .sticky-frame{top:max(calc(var(--mast) + 14px),calc(51svh - var(--deck-height)/2 - 20px));border-top:2px solid var(--teal)}
 .sticky-frame::before,.sticky-frame::after{display:none}
@@ -3163,6 +3305,7 @@ html[lang=en] :is(.scroll-essay.has-story .essay-step>p,.highlight .highlight-su
 .scene-stats .visual-stat span{font:500 13.5px/1.5 var(--sans);color:var(--ink-soft);text-wrap:pretty;letter-spacing:-.005em}
 .scene-deck .chartspace{min-width:0;min-height:0;align-self:stretch;overflow:visible;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);margin:3px 0}
 .scene-deck .chartspace .story-art{width:100%;height:100%;max-height:none;min-height:0}
+.story-art .route-result{font-weight:700}
 .scene-deck .scene-note,.scene-deck .scene-key{margin:1px 0;font-size:12.5px;line-height:1.48}
 .scene-deck .scene-note{min-height:0;text-wrap:pretty}
 .scene-deck .scene-key{min-height:16px;line-height:1.25}
@@ -3207,7 +3350,7 @@ html[lang=en] :is(.scroll-essay.has-story .essay-step>p,.highlight .highlight-su
   .scene-stats [data-size=medium] b{font-size:clamp(23px,6.9vw,29px)}
   .scene-stats [data-size=long] b{font-size:clamp(19px,5.7vw,25px)}
   .scene-stats .visual-stat span{font-size:12px;line-height:1.32}
-  .scene-deck .scene-view .scene-note{font-size:11.8px;line-height:1.37;margin:2px 0 0;min-height:0}
+  .scene-deck .scene-view .scene-note{font-size:11.8px;line-height:1.37;margin:2px 0 0;min-height:0;text-wrap:balance}
   .scene-deck .scene-view .scene-key{min-height:0;font-size:11.5px;margin:1px 0}
   .scene-deck .chartspace{margin:0}
   .story-controls{margin:2px 0;gap:3px}
@@ -3506,6 +3649,20 @@ html.read-main :is(#credit,#scenarios)>.lead-exhibit{display:none}
 .comparison-result p.date-effect{color:var(--green);font-size: .93em;font-weight:560}
 
 
+/* Guides are visible only while their panel has foreground geometry to draw. */
+.story-art .ink-guide{display:none;opacity:.46;pointer-events:none}
+.scene-view[data-inking] .ink-guide{display:inline}
+@media (max-width:820px){
+  .story-art .gap-label{display:none}
+}
+@media print{
+  .story-art .ink-guide{display:none!important}
+}
+
+.scene-view [hidden]:is([data-ink-step],[data-static-from],[data-introduced]){display:none!important}
+
+.scene-view[data-displaying="ai-debt"] .capex-total{fill:#b4cec5}
+
 .scene-deck :is(.scene-view,.visual-stat)[aria-hidden=true]{
   visibility:hidden;
   pointer-events:none;
@@ -3617,7 +3774,7 @@ html.read-main :is(#credit,#scenarios)>.lead-exhibit{display:none}
 /* The cover uses the same ink and paper as the essay. A dated market curve
    gives the distributions a reference without joining unrelated forecasts. */
 #overview .cover-spread{column-gap:clamp(24px,3.4vw,56px);padding-block:clamp(23px,2.3vw,38px)}
-#overview .g-cover h1 em{font-size:clamp(80px,7.6vw,130px);letter-spacing:-.065em}
+#overview .g-cover h1 em{font-size:clamp(80px,7.6vw,130px);letter-spacing:-.02em}
 #overview .g-cover h1 span{font-size:clamp(33px,3.2vw,55px);line-height:1.26}
 #overview .g-cover .cover-dek{font-size:clamp(16px,1.24vw,19px);font-weight:460;line-height:1.83;color:#243f51;max-width:30em;margin-top:17px}
 .cover-byline+.cover-path{margin-top:18px}
@@ -3670,7 +3827,7 @@ html.read-main :is(#credit,#scenarios)>.lead-exhibit{display:none}
 }
 @media(max-width:900px){
   #overview .cover-spread{padding:21px 0}
-  #overview .g-cover h1 em{font-size:35px;letter-spacing:-.05em}
+  #overview .g-cover h1 em{font-size:35px;letter-spacing:-.02em}
   #overview .g-cover h1 span{font-size:clamp(25px,4.8vw,34px)}
   #overview .g-cover .cover-dek{font-size:16px;line-height:1.7;max-width:42em;margin-top:12px}
   #overview .g-cover .cover-copy{display:block}
@@ -4012,7 +4169,7 @@ html.read-main .chapter.story>.lead-exhibit+.inside-compare{margin-top:0;border-
 }
 
 
-.highlight .highlight-thesis::after,.g-focus-static .g-focus-name::after{content:" →"}
+.highlight .highlight-thesis::after{content:" →"}
 @media screen and (max-width:900px){
  .interactive-ready .rail #toc.open{max-height:calc(100svh - 49px - var(--rail-offset,0px))}
  .interactive-ready #toc .toc-chapter:not(.toc-appendix)>a{min-height:44px}
@@ -4128,16 +4285,18 @@ html.read-main .chapter.story>.lead-exhibit+.inside-compare{margin-top:0;border-
 @media(min-width:901px){
   #overview .cover-spread{padding:22px 0 21px}
   #overview .curve-read .anchor-grid :is(td,th){padding-block:4px}
-  #overview .consensus-strip{padding:16px 0 12px}
-  #overview .consensus-title{margin-bottom:12px}
-  #overview .consensus-note{margin-top:10px}
   #overview #highlights{padding-top:21px}
   #overview #highlights>h2{margin-bottom:12px}
   #overview .curve-art{max-width:535px;margin-inline:auto}
 }
 @media(min-width:901px) and (max-height:820px){
-  #overview .cover-spread{padding-top:18px}
-  #overview .cover-curve .curve-art{max-width:485px}
+  #overview .cover-spread{padding-block:15px 12px}
+  #overview .cover-curve .curve-art{max-width:410px}
+  #overview .g-cover{padding-top:11px}
+  #overview .g-cover h1 em{font-size:clamp(64px,6.4vw,82px)}
+  #overview .g-cover .cover-dek{margin-top:10px}
+  #overview .cover-byline{margin-top:13px}
+  #overview .cover-byline+.cover-path{margin-top:9px}
 }
 @media(max-width:560px){
  .compare-canvas .shock-plot .tick{font-size:19.5px}
@@ -4225,10 +4384,10 @@ html.read-main .chapter.story>.lead-exhibit+.inside-compare{margin-top:0;border-
 .view-share{color:#395261;font-size:1.04em;line-height:1.25;font-weight:535;font-variant-numeric:tabular-nums}
 .view-next{width:.52em;height:.52em;border-right:1.7px solid var(--muted);border-top:1.7px solid var(--muted);transform:rotate(45deg);margin-left:1px}
 .view-option:hover .view-next,.view-option:focus-visible .view-next{border-color:var(--teal);transform:translateX(2px) rotate(45deg)}
-.view-option[data-tone=cool],.view-option[data-tone=cat-1]{--opinion-ink:#29756d}
-.view-option[data-tone=neutral],.view-option[data-tone=cat-2]{--opinion-ink:#60819a}
-.view-option[data-tone=warm-light],.view-option[data-tone=cat-3]{--opinion-ink:#b67d36}
-.view-option[data-tone=warm],.view-option[data-tone=cat-4]{--opinion-ink:#a25a44}
+[data-tone=cool],[data-tone=cat-1]{--opinion-ink:#29756d}
+[data-tone=neutral],[data-tone=cat-2]{--opinion-ink:#60819a}
+[data-tone=warm-light],[data-tone=cat-3]{--opinion-ink:#b67d36}
+[data-tone=warm],[data-tone=cat-4]{--opinion-ink:#a25a44}
 .view-tiles{display:block;position:relative;min-width:0;height:var(--tile-h);pointer-events:none}
 .view-tiles i{display:grid;grid-template-columns:repeat(var(--votes),minmax(0,1fr));
   height:100%;width:calc(100% * var(--votes) / var(--most));color:var(--opinion-ink,#567679)}
@@ -4329,10 +4488,6 @@ html.read-main .chapter.story>.lead-exhibit+.inside-compare{margin-top:0;border-
  }
  #chart-fiscal .supply-change-track .decrease::after{right:auto;left:0;transform:translate(-50%,-50%)}
  #chart-fiscal .supply-change{font-size:clamp(13px,1vw,16px);padding-block:4px}
- .theme-block .g-curve.is-large{--plot:clamp(136px,10.5vw,190px)}
- .theme-block .g-curve.is-large :is(.g-curve-node b,.g-curve-labels){font-size:clamp(13px,.98vw,16px)}
- .theme-block .g-curve.is-large.is-bars{font-size:clamp(14px,1vw,16px);gap:14px}
- .theme-block .g-curve.is-large .g-bar-track{height:clamp(19px,1.48vw,25px)}
 }
 /* Titles and argument share an opening spread. The first exhibit follows
    immediately below, including on the shorter screens of notebooks. */
@@ -4400,7 +4555,6 @@ html.read-main .chapter.story>.lead-exhibit+.inside-compare{margin-top:0;border-
   #g-numbers .g-metric-controls>.g-select>select {flex:1}
   #g-numbers :is(.g-rank-name,.g-rank-value) {font-size:clamp(12px,.83vw,13px)}
   #g-themes .g-theme {padding:12px clamp(12px,1vw,18px)}
-  #g-themes .g-theme :is(.g-curve-labels,.g-curve-node b) {font-size:12px}
   #g-themes .g-theme-consensus {font-size:14px;line-height:1.55}
   #reading-room .reading-item h3 {font-size:16px}
   #reading-room .reading-item p {font-size:15px}
@@ -4497,6 +4651,43 @@ html.read-main .chapter.story>.lead-exhibit+.inside-compare{margin-top:0;border-
 @media screen and (min-width:821px) and (max-height:645px){
  .chapter.story .scroll-essay:not(.story-static),html.read-main .chapter.story .scroll-essay:not(.story-static),#highlights.scroll-essay:not(.story-static){--plot-block:min(32svh,calc(25vw - 70px))}
 }
+/* Chart-led reading on desktop: text stays on the left and the figure on the right. The plot height follows
+   the 448:236 drawing at the figure's width, so a larger figure adds no empty band above or below it. */
+@media screen and (min-width:1100px) and (min-height:646px){
+ .chapter.story .scroll-essay.has-story:not(.story-static),.chapter.story .topic>.scroll-essay.has-story:not(.story-static){
+    grid-template-columns:minmax(0,37fr) minmax(0,63fr);column-gap:clamp(28px,3vw,52px)
+ }
+ .chapter.story .scroll-essay:not(.story-static),html.read-main .chapter.story .scroll-essay:not(.story-static){
+    --plot-block:min(calc(33.2vw - 125px),calc(100svh - 345px),470px);
+    --deck-height:calc(var(--plot-block) + 118px)
+ }
+ .chapter.story .scroll-essay.has-path:not(.story-static),html.read-main .chapter.story .scroll-essay.has-path:not(.story-static){
+    --deck-height:calc(var(--plot-block) + 151px)
+ }
+}
+@media screen and (min-width:1100px){
+ .scroll-essay:not(.story-static) .chartspace{container-type:size}
+ @container scene (min-width:400px){
+   .scroll-essay .scene-deck .scene-view .story-art{
+     --rendered-plot: min(100cqw,calc(100cqh * 448 / 236));
+     --tick-screen:clamp(14px,1.04vw,17.5px);
+     --axis-screen:clamp(16px,1.18vw,20px);
+     --value-screen:clamp(18px,1.39vw,23px);
+   }
+   .scroll-essay .scene-deck .scene-view .story-art .tick{
+     font-size:clamp(8px,calc(23px - 1.7cqw),15px);
+     font-size:calc(448px * (var(--tick-screen) / var(--rendered-plot)));
+   }
+   .scroll-essay .scene-deck .scene-view .story-art .axis{
+     font-size:clamp(9px,calc(26px - 1.85cqw),16px);
+     font-size:calc(448px * (var(--axis-screen) / var(--rendered-plot)));
+   }
+   .scroll-essay .scene-deck .scene-view .story-art :is(.value,.prominent){
+     font-size:clamp(10px,calc(30px - 2.1cqw),18px);
+     font-size:calc(448px * (var(--value-screen) / var(--rendered-plot)));
+   }
+ }
+}
 @container scene (max-width:409px) {
  .scene-deck .story-art :is(.axis,.tick){font-size:15.5px}
  .scene-deck .story-art .value{font-size:17px}
@@ -4582,39 +4773,6 @@ html:not(.read-main) .chapter.story>.lead-exhibit .chart>.line-frame.has-lens{or
 
 /* A compact, selectable comparison keeps the narrower post-meeting group
    distinct from the all-forecaster boxes. */
-#overview .g-cover .cover-dek{max-width:27em;line-height:1.62}
-.cover-claim{display:block;color:var(--ink-soft);font-weight:570;font-size:.93em}
-.cover-change{display:grid;align-items:center;grid-template-columns:max-content minmax(65px,1fr) max-content;
-  column-gap:clamp(11px,1.32vw,24px);max-width:21em;margin:12px 0 13px}
-.cover-change button{border:0;border-radius:0;background:none;color:var(--ink);text-align:left;padding:1px 0;min-height:46px;
-  font:600 14px/1.4 var(--sans);font-variant-numeric:tabular-nums}
-.cover-change button>span{display:flex;align-items:baseline;justify-content:space-between;gap:.3em}
-.cover-change button small{color:var(--muted);font-weight:500;font-size:13px}
-.cover-change button b{display:block;color:#236b65;font:590 clamp(26px,2.23vw,37px)/1.2 var(--sans);letter-spacing:-.04em;border-bottom:1px dotted #7aa19d}
-.cover-change button:is(:hover,:focus-visible,[aria-pressed=true]) b{color:#104945;border-color:#236b65;border-bottom-style:solid;background:#e4eeea}
-.endpoint-gap{display:flex;flex-direction:column;gap:8px;min-width:0;align-items:center;color:#3a5866}
-.endpoint-gap b{font:590 clamp(14px,1.06vw,17px)/1.22 var(--sans);white-space:nowrap}
-.endpoint-gap i{height:1px;width:100%;position:relative;background:#86a3a2}
-.endpoint-gap i:after{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;border-right:1.5px solid #527878;border-top:1.5px solid #527878;transform:rotate(45deg)}
-@media screen and (max-width:900px){
- #overview .g-cover .cover-dek{max-width:34em}
- .cover-change{max-width:22em;margin:7px 0 8px;gap:14px}
- .cover-change button b{font-size:clamp(22px,6.28vw,27px)}
- .cover-change button{font-size:13px}
- .cover-change button small{font-size:12px}
-}
-@media screen and (max-width:500px){
- #overview .g-cover .cover-dek{line-height:1.52;font-size:15px}
- #overview .cover-title .cover-claim{font-size:14px;line-height:1.44}
- #overview .cover-curve{margin-top:12px;padding-top:13px}
- #overview .cover-byline,#overview .cover-path{margin-top:8px}
-}
-@media print{
- .cover-change button b{font-size:17pt;border:0}
- .cover-change{max-width:22em;column-gap:12px}
-}
-
-
 /* Give the first and last paragraph enough room for the full figure at
    the reading line on laptops. Avoid a height change as scenes lazy-mount. */
 @media screen and (min-width:821px) and (min-height:611px){
@@ -4711,7 +4869,7 @@ html:not(.read-main) .chapter.story>.lead-exhibit .chart>.line-frame.has-lens{or
 @media screen and (max-width:600px){
  .chapter.story .scroll-essay.has-path:not(.story-static){--deck-height:clamp(288px,calc(50vw + 96px),319px)}
  html:lang(zh) #ai>.chapter-key dt{word-break:keep-all;overflow-wrap:normal}
- html:lang(zh) .story-head>p,.cover-meaning{text-wrap:balance}
+ html:lang(zh) .story-head>p{text-wrap:balance}
 }
 @media screen and (min-width:601px){
  html:lang(zh) #ai .lead-reading h3{word-break:keep-all}
@@ -4728,9 +4886,6 @@ html:not(.read-main) .chapter.story>.lead-exhibit .chart>.line-frame.has-lens{or
  .g-metric-related .g-stancebar.is-mini .g-segment{height:16px}
  .g-metric-related .g-mini-label{top:18px;font-size:12px}
  .g-metric-related .g-stancebar{margin-bottom:21px}
- .g-curve.is-mini .g-bar-track{height:11px}
- #g-themes .g-theme .g-curve.is-bars{gap:6px 8px;font-size:12.5px}
- .g-curve.is-mini{--plot:46px;--head:17px}
 }
 @media screen and (min-width:901px){
  .g-rank-column .g-rank-dot{width:10px;height:10px}
@@ -4738,10 +4893,6 @@ html:not(.read-main) .chapter.story>.lead-exhibit .chart>.line-frame.has-lens{or
  .g-rank-column .g-range-line{height:3px}
  .glance .g-rank-column .g-rank-row{min-height:clamp(24px,1.8vw,30px)}
  .glance .g-rank-column :is(.g-rank-value,.g-rank-name){font-size:clamp(12.5px,.925vw,14px)}
- .g-theme .g-curve{--plot:clamp(68px,5.2vw,93px);--head:18px}
- .g-theme .g-curve .g-bar-track{height:clamp(13px,1.02vw,18px)}
- .g-theme .g-curve.is-bars .g-bar-label{font-size:clamp(12px,.96vw,14px)}
- .g-theme .g-curve.is-bars .g-bar-count{font-size:clamp(13px,1vw,16px)}
  .g-theme .g-theme-legend{font-size:13px}
  .chapter.story .anchor-ruler i{height:2px;background:#d1cfc3}
  .chapter.story .anchor-ruler i::after{width:11px;height:11px;top:-4.5px;margin-left:-5.5px}
@@ -4843,10 +4994,9 @@ html.read-main .chapter.story .topic>.topic-close:has(.close-signal){
  .chapter.story>.chapter-key dt,.story .kicker{font-size:15px}
  .chapter.story .lead-exhibit .lead-reading>p,.paired-panel .compare-text p{font-size:18px}
  #overview .cover-curve .curve-art{max-width:748px}
- #overview .cover-change{max-width:24em}
  #overview .g-cover .cover-dek{font-size:20px;max-width:29em}
  .chapter.story .scroll-essay:not(.story-static),html.read-main .chapter.story .scroll-essay:not(.story-static){
-    --plot-block:min(34svh,415px);
+    --plot-block:min(37.5svh,534px);
  }
 }
 
@@ -4884,7 +5034,6 @@ html.read-main .chapter.story .topic>.topic-close:has(.close-signal){
 }
 
 
-.cover-meaning b{color:var(--ink);font-weight:660;white-space:nowrap}
 #overview .curve-read .anchor-grid thead th:nth-last-child(-n+2) small{display:block;line-height:1.42}
 .dot-axis .dot-median-label{
   align-self:center;justify-self:end;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
@@ -4923,7 +5072,7 @@ html.prefer-inflow .scroll-essay *,html.prefer-inflow .lead-exhibit *,html.prefe
     color:#182d3b;
   }
   #main :is(.anchor-ruler i,.dot-track,.strip-ruler,.supply-change-track,.comparison-rail,
-            .g-bar-track,.g-dist-plot,.g-rank-axis-line,.g-rank-track,.g-curve-plot,
+            .stance-stack,.consensus-track,.g-dist-plot,.g-rank-axis-line,.g-rank-track,
             .comparison-track,.scenario-profile-row i) {
     forced-color-adjust:none;
     color:#182d3b;
@@ -4997,11 +5146,36 @@ html.prefer-inflow :is(.inside-compare .compare-canvas,.inline-chart svg,.lead-e
 <div class="cover-spread"><div class="cover-title"><div class="issue"><span>年度展望　/　固定收益研究</span><time datetime="2026-12-13">研究更新　2026.12.13</time></div>
 <div class="cover g-cover"><div class="cover-copy"><h1><em>2027</em><span>跨機構市場展望</span></h1><p class="cover-dek" data-i18n-skip></p><p class="cover-byline"><span>整理</span> <b translate="no" data-i18n-skip>Ken Hung</b></p><div class="cover-path" data-i18n-skip><a href="#compare-curve"></a></div></div></div>
 </div><figure class="cover-curve" data-i18n-skip hidden></figure></div>
+<section id="g-consensus" class="consensus-strip" aria-labelledby="g-consensus-title">
+      <header class="overview-section-head"><h2 id="g-consensus-title">共識往哪裡走</h2>
+        <p>目前水準到 2027 年底的預測中位數<span class="consensus-rank-hint">，點選看各家排行</span></p></header>
+      <div class="consensus-panels">
+        <div class="consensus-panel">
+          <h3>利率</h3><p class="consensus-reading"><span data-i18n-unit>2Y 共識比現在低 32 bp，降幅最大；30Y 只低 1 bp。</span><span data-i18n-unit>以中間一半看，美債 2Y 最分散，10Y 最一致。</span></p>
+          <div class="consensus-panel-head"><div class="consensus-axis" aria-hidden="true"><span style="left:15.50000%">4.0%</span><span style="left:38.50000%">4.5%</span><span style="left:61.50000%">5.0%</span><span style="left:84.50000%">5.5%</span></div></div><a class="g-focus-card g-focus-static" data-key="fed" data-rank-href="?metric=fed#g-numbers" data-compare-metric="fed" data-stat-key="fed" data-statistic="median" data-period="2027Q4" data-count="36" data-value="4.5" data-current="4.25" data-low="3.75" data-high="5.0" data-p25="4.25" data-p75="4.5"><span class="consensus-name"><b class="g-focus-name" data-i18n-unit>Fed</b> <small class="g-focus-meta" data-i18n-unit>36 組</small><small class="consensus-short-count" aria-hidden="true">n=36</small></span><svg class="consensus-track" height="33" aria-hidden="true" focusable="false"><line class="track-grid" x1="15.50000%" x2="15.50000%" y1="0" y2="34"/><line class="track-grid" x1="38.50000%" x2="38.50000%" y1="0" y2="34"/><line class="track-grid" x1="61.50000%" x2="61.50000%" y1="0" y2="34"/><line class="track-grid" x1="84.50000%" x2="84.50000%" y1="0" y2="34"/><line class="track-range" x1="4.00000%" x2="61.50000%" y1="17" y2="17"/><line class="track-cap" x1="4.00000%" x2="4.00000%" y1="12" y2="22"/><line class="track-cap" x1="61.50000%" x2="61.50000%" y1="12" y2="22"/><rect class="track-iqr" x="27.00000%" y="10" width="11.50000%" height="14" rx="3"/><line class="track-median" x1="38.50000%" x2="38.50000%" y1="6" y2="28"/><circle class="track-current" cx="27.00000%" cy="17" r="4.5"/></svg><span class="consensus-values"><span class="consensus-now">4.25% <span aria-hidden="true">→</span></span> <strong class="g-focus-value g-value">4.50%</strong></span><span class="consensus-delta">+25 bp</span><span class="overview-sr"><span data-i18n-unit>全距</span> 3.75–5% · <span data-i18n-unit>中間一半</span> 4.25–4.5%</span></a><a class="g-focus-card g-focus-static" data-key="ust-2y" data-rank-href="?metric=ust-2y#g-numbers" data-compare-metric="ust-2y" data-stat-key="ust-2y" data-statistic="median" data-period="2027Q4" data-count="18" data-value="4.425" data-current="4.74" data-low="3.85" data-high="5.05" data-p25="4.03125" data-p75="4.6"><span class="consensus-name"><b class="g-focus-name" data-i18n-unit>2Y</b> <small class="g-focus-meta" data-i18n-unit>18 組</small><small class="consensus-short-count" aria-hidden="true">n=18</small></span><svg class="consensus-track" height="33" aria-hidden="true" focusable="false"><line class="track-grid" x1="15.50000%" x2="15.50000%" y1="0" y2="34"/><line class="track-grid" x1="38.50000%" x2="38.50000%" y1="0" y2="34"/><line class="track-grid" x1="61.50000%" x2="61.50000%" y1="0" y2="34"/><line class="track-grid" x1="84.50000%" x2="84.50000%" y1="0" y2="34"/><line class="track-range" x1="8.60000%" x2="63.80000%" y1="17" y2="17"/><line class="track-cap" x1="8.60000%" x2="8.60000%" y1="12" y2="22"/><line class="track-cap" x1="63.80000%" x2="63.80000%" y1="12" y2="22"/><rect class="track-iqr" x="16.93750%" y="10" width="26.16250%" height="14" rx="3"/><line class="track-median" x1="35.05000%" x2="35.05000%" y1="6" y2="28"/><circle class="track-current" cx="49.54000%" cy="17" r="4.5"/></svg><span class="consensus-values"><span class="consensus-now">4.74% <span aria-hidden="true">→</span></span> <strong class="g-focus-value g-value">4.43%</strong></span><span class="consensus-delta">−32 bp</span><span class="overview-sr"><span data-i18n-unit>全距</span> 3.85–5.05% · <span data-i18n-unit>中間一半</span> 4.0313–4.6%</span></a><a class="g-focus-card g-focus-static" data-key="ust-5y" data-rank-href="?metric=ust-5y#g-numbers" data-compare-metric="ust-5y" data-stat-key="ust-5y" data-statistic="median" data-period="2027Q4" data-count="12" data-value="4.45" data-current="4.73" data-low="3.85" data-high="5.0" data-p25="4.3" data-p75="4.8125"><span class="consensus-name"><b class="g-focus-name" data-i18n-unit>5Y</b> <small class="g-focus-meta" data-i18n-unit>12 組</small><small class="consensus-short-count" aria-hidden="true">n=12</small></span><svg class="consensus-track" height="33" aria-hidden="true" focusable="false"><line class="track-grid" x1="15.50000%" x2="15.50000%" y1="0" y2="34"/><line class="track-grid" x1="38.50000%" x2="38.50000%" y1="0" y2="34"/><line class="track-grid" x1="61.50000%" x2="61.50000%" y1="0" y2="34"/><line class="track-grid" x1="84.50000%" x2="84.50000%" y1="0" y2="34"/><line class="track-range" x1="8.60000%" x2="61.50000%" y1="17" y2="17"/><line class="track-cap" x1="8.60000%" x2="8.60000%" y1="12" y2="22"/><line class="track-cap" x1="61.50000%" x2="61.50000%" y1="12" y2="22"/><rect class="track-iqr" x="29.30000%" y="10" width="23.57500%" height="14" rx="3"/><line class="track-median" x1="36.20000%" x2="36.20000%" y1="6" y2="28"/><circle class="track-current" cx="49.08000%" cy="17" r="4.5"/></svg><span class="consensus-values"><span class="consensus-now">4.73% <span aria-hidden="true">→</span></span> <strong class="g-focus-value g-value">4.45%</strong></span><span class="consensus-delta">−28 bp</span><span class="overview-sr"><span data-i18n-unit>全距</span> 3.85–5% · <span data-i18n-unit>中間一半</span> 4.3–4.8125%</span></a><a class="g-focus-card g-focus-static" data-key="ust-10y" data-rank-href="?metric=ust-10y#g-numbers" data-compare-metric="ust-10y" data-stat-key="ust-10y" data-statistic="median" data-period="2027Q4" data-count="42" data-value="4.8" data-current="4.88" data-low="4.25" data-high="5.47" data-p25="4.7125" data-p75="4.9875"><span class="consensus-name"><b class="g-focus-name" data-i18n-unit>10Y</b> <small class="g-focus-meta" data-i18n-unit>42 組</small><small class="consensus-short-count" aria-hidden="true">n=42</small></span><svg class="consensus-track" height="33" aria-hidden="true" focusable="false"><line class="track-grid" x1="15.50000%" x2="15.50000%" y1="0" y2="34"/><line class="track-grid" x1="38.50000%" x2="38.50000%" y1="0" y2="34"/><line class="track-grid" x1="61.50000%" x2="61.50000%" y1="0" y2="34"/><line class="track-grid" x1="84.50000%" x2="84.50000%" y1="0" y2="34"/><line class="track-range" x1="27.00000%" x2="83.12000%" y1="17" y2="17"/><line class="track-cap" x1="27.00000%" x2="27.00000%" y1="12" y2="22"/><line class="track-cap" x1="83.12000%" x2="83.12000%" y1="12" y2="22"/><rect class="track-iqr" x="48.27500%" y="10" width="12.65000%" height="14" rx="3"/><line class="track-median" x1="52.30000%" x2="52.30000%" y1="6" y2="28"/><circle class="track-current" cx="55.98000%" cy="17" r="4.5"/></svg><span class="consensus-values"><span class="consensus-now">4.88% <span aria-hidden="true">→</span></span> <strong class="g-focus-value g-value">4.80%</strong></span><span class="consensus-delta">−8 bp</span><span class="overview-sr"><span data-i18n-unit>全距</span> 4.25–5.47% · <span data-i18n-unit>中間一半</span> 4.7125–4.9875%</span></a><a class="g-focus-card g-focus-static" data-key="ust-30y" data-rank-href="?metric=ust-30y#g-numbers" data-compare-metric="ust-30y" data-stat-key="ust-30y" data-statistic="median" data-period="2027Q4" data-count="13" data-value="5.25" data-current="5.26" data-low="5.05" data-high="5.625" data-p25="5.1" data-p75="5.5"><span class="consensus-name"><b class="g-focus-name" data-i18n-unit>30Y</b> <small class="g-focus-meta" data-i18n-unit>13 組</small><small class="consensus-short-count" aria-hidden="true">n=13</small></span><svg class="consensus-track" height="33" aria-hidden="true" focusable="false"><line class="track-grid" x1="15.50000%" x2="15.50000%" y1="0" y2="34"/><line class="track-grid" x1="38.50000%" x2="38.50000%" y1="0" y2="34"/><line class="track-grid" x1="61.50000%" x2="61.50000%" y1="0" y2="34"/><line class="track-grid" x1="84.50000%" x2="84.50000%" y1="0" y2="34"/><line class="track-range" x1="63.80000%" x2="90.25000%" y1="17" y2="17"/><line class="track-cap" x1="63.80000%" x2="63.80000%" y1="12" y2="22"/><line class="track-cap" x1="90.25000%" x2="90.25000%" y1="12" y2="22"/><rect class="track-iqr" x="66.10000%" y="10" width="18.40000%" height="14" rx="3"/><line class="track-median" x1="73.00000%" x2="73.00000%" y1="6" y2="28"/><circle class="track-current" cx="73.46000%" cy="17" r="4.5"/></svg><span class="consensus-values"><span class="consensus-now">5.26% <span aria-hidden="true">→</span></span> <strong class="g-focus-value g-value">5.25%</strong></span><span class="consensus-delta">−1 bp</span><span class="overview-sr"><span data-i18n-unit>全距</span> 5.05–5.625% · <span data-i18n-unit>中間一半</span> 5.1–5.5%</span></a>
+        </div>
+        <div class="consensus-panel">
+          <h3>曲線、匯率與成長</h3><p class="consensus-reading" data-i18n-unit>三組匯率的共識都指向美元走弱，2s10s 由 14 bp 擴大到 40 bp。</p>
+          <div class="consensus-panel-head"></div><a class="g-focus-card g-focus-static" data-key="2s10s" data-rank-href="?metric=2s10s#g-numbers" data-compare-metric="2s10s" data-stat-key="2s10s" data-statistic="median" data-period="2027Q4" data-count="16" data-value="40.0" data-current="14" data-low="-15.0" data-high="85.0" data-p25="33.75" data-p75="75.0"><span class="consensus-name"><b class="g-focus-name" data-i18n-unit>2s10s</b> <small class="g-focus-meta" data-i18n-unit>16 組</small><small class="consensus-short-count" aria-hidden="true">n=16</small></span><svg class="consensus-track" height="33" aria-hidden="true" focusable="false"><line class="track-range" x1="4.00000%" x2="96.00000%" y1="17" y2="17"/><line class="track-cap" x1="4.00000%" x2="4.00000%" y1="12" y2="22"/><line class="track-cap" x1="96.00000%" x2="96.00000%" y1="12" y2="22"/><rect class="track-iqr" x="48.85000%" y="10" width="37.95000%" height="14" rx="3"/><line class="track-median" x1="54.60000%" x2="54.60000%" y1="6" y2="28"/><circle class="track-current" cx="30.68000%" cy="17" r="4.5"/></svg><span class="consensus-values"><span class="consensus-now">14 bp <span aria-hidden="true">→</span></span> <strong class="g-focus-value g-value">40 bp</strong></span><span class="consensus-delta">+26 bp</span><span class="overview-sr"><span data-i18n-unit>全距</span> −15–85 bp · <span data-i18n-unit>中間一半</span> 33.75–75 bp</span></a><a class="g-focus-card g-focus-static" data-key="eur-usd" data-rank-href="?metric=eur-usd#g-numbers" data-compare-metric="eur-usd" data-stat-key="eur-usd" data-statistic="median" data-period="2027Q4" data-count="32" data-value="1.15" data-current="1.1055" data-low="1.07" data-high="1.2" data-p25="1.12" data-p75="1.16"><span class="consensus-name"><b class="g-focus-name" data-i18n-unit>EUR/USD</b> <small class="g-focus-meta" data-i18n-unit>32 組</small><small class="consensus-short-count" aria-hidden="true">n=32</small></span><svg class="consensus-track" height="33" aria-hidden="true" focusable="false"><line class="track-range" x1="4.00000%" x2="96.00000%" y1="17" y2="17"/><line class="track-cap" x1="4.00000%" x2="4.00000%" y1="12" y2="22"/><line class="track-cap" x1="96.00000%" x2="96.00000%" y1="12" y2="22"/><rect class="track-iqr" x="39.38462%" y="10" width="28.30769%" height="14" rx="3"/><line class="track-median" x1="60.61538%" x2="60.61538%" y1="6" y2="28"/><circle class="track-current" cx="29.12308%" cy="17" r="4.5"/></svg><span class="consensus-values"><span class="consensus-now">1.1055 <span aria-hidden="true">→</span></span> <strong class="g-focus-value g-value">1.15</strong></span><span class="consensus-delta">+4.0%</span><span class="overview-sr"><span data-i18n-unit>全距</span> 1.07–1.2 · <span data-i18n-unit>中間一半</span> 1.12–1.16</span></a><a class="g-focus-card g-focus-static" data-key="usd-jpy" data-rank-href="?metric=usd-jpy#g-numbers" data-compare-metric="usd-jpy" data-stat-key="usd-jpy" data-statistic="median" data-period="2027Q4" data-count="31" data-value="152.0" data-current="159.82" data-low="145.0" data-high="165.0" data-p25="150.0" data-p75="155.5"><span class="consensus-name"><b class="g-focus-name" data-i18n-unit>USD/JPY</b> <small class="g-focus-meta" data-i18n-unit>31 組</small><small class="consensus-short-count" aria-hidden="true">n=31</small></span><svg class="consensus-track" height="33" aria-hidden="true" focusable="false"><line class="track-range" x1="4.00000%" x2="96.00000%" y1="17" y2="17"/><line class="track-cap" x1="4.00000%" x2="4.00000%" y1="12" y2="22"/><line class="track-cap" x1="96.00000%" x2="96.00000%" y1="12" y2="22"/><rect class="track-iqr" x="27.00000%" y="10" width="25.30000%" height="14" rx="3"/><line class="track-median" x1="36.20000%" x2="36.20000%" y1="6" y2="28"/><circle class="track-current" cx="72.17200%" cy="17" r="4.5"/></svg><span class="consensus-values"><span class="consensus-now">159.82 <span aria-hidden="true">→</span></span> <strong class="g-focus-value g-value">152</strong></span><span class="consensus-delta">−4.9%</span><span class="overview-sr"><span data-i18n-unit>全距</span> 145–165 · <span data-i18n-unit>中間一半</span> 150–155.5</span></a><a class="g-focus-card g-focus-static" data-key="usd-twd" data-rank-href="?metric=usd-twd#g-numbers" data-compare-metric="usd-twd" data-stat-key="usd-twd" data-statistic="median" data-period="2027Q4" data-count="7" data-value="31.5" data-current="32.95" data-low="30.5" data-high="32.0" data-p25="30.85" data-p75="31.9"><span class="consensus-name"><b class="g-focus-name" data-i18n-unit>USD/TWD</b> <small class="g-focus-meta" data-i18n-unit>7 組</small><small class="consensus-short-count" aria-hidden="true">n=7</small></span><svg class="consensus-track" height="33" aria-hidden="true" focusable="false"><line class="track-range" x1="4.00000%" x2="60.32653%" y1="17" y2="17"/><line class="track-cap" x1="4.00000%" x2="4.00000%" y1="12" y2="22"/><line class="track-cap" x1="60.32653%" x2="60.32653%" y1="12" y2="22"/><rect class="track-iqr" x="17.14286%" y="10" width="39.42857%" height="14" rx="3"/><line class="track-median" x1="41.55102%" x2="41.55102%" y1="6" y2="28"/><circle class="track-current" cx="96.00000%" cy="17" r="4.5"/></svg><span class="consensus-values"><span class="consensus-now">32.95 <span aria-hidden="true">→</span></span> <strong class="g-focus-value g-value">31.50</strong></span><span class="consensus-delta">−4.4%</span><span class="overview-sr"><span data-i18n-unit>全距</span> 30.5–32 · <span data-i18n-unit>中間一半</span> 30.85–31.9</span></a><a class="g-focus-card g-focus-static" data-key="us-gdp" data-rank-href="?metric=us-gdp#g-numbers" data-compare-metric="us-gdp" data-stat-key="us-gdp" data-statistic="median" data-period="2027" data-count="42" data-value="2.2" data-current="" data-low="1.6" data-high="2.75" data-p25="2.1" data-p75="2.375"><span class="consensus-name"><b class="g-focus-name" data-i18n-unit>美國 GDP</b> <small class="g-focus-meta" data-i18n-unit>42 組</small><small class="consensus-short-count" aria-hidden="true">n=42</small></span><svg class="consensus-track" height="33" aria-hidden="true" focusable="false"><line class="track-range" x1="4.00000%" x2="96.00000%" y1="17" y2="17"/><line class="track-cap" x1="4.00000%" x2="4.00000%" y1="12" y2="22"/><line class="track-cap" x1="96.00000%" x2="96.00000%" y1="12" y2="22"/><rect class="track-iqr" x="44.00000%" y="10" width="22.00000%" height="14" rx="3"/><line class="track-median" x1="52.00000%" x2="52.00000%" y1="6" y2="28"/></svg><span class="consensus-values"><strong class="g-focus-value g-value">2.20%</strong></span><span class="consensus-delta"><small data-i18n-unit>中間一半</small><span>2.10–2.38%</span></span><span class="overview-sr"><span data-i18n-unit>全距</span> 1.6–2.75% · <span data-i18n-unit>中間一半</span> 2.1–2.375%</span></a>
+        </div>
+      </div>
+      <p class="consensus-key"><span><i class="key-current"></i><span data-i18n-unit>目前水準</span></span>
+        <span><i class="key-median"></i><span data-i18n-unit>共識中位數</span></span>
+        <span><i class="key-iqr"></i><span data-i18n-unit>中間一半</span></span>
+        <span><i class="key-range"></i><span data-i18n-unit>全距</span></span></p>
+      <p class="consensus-note" data-i18n-unit>目前水準：Fed 上限 12/9 決議後、美債 12/11、匯率 11/13（Westpac）。年底樣本含部分季均與鄰近期間。GDP 為全年成長。變化以未進位的數值計算。</p>
+    </section>
 <script>/* The first figure is fully interactive while the rest of the report streams in.
    Only the cover distributions and market reference are needed here. */
 const outlookArt = (data => {
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
+  // The static board keeps its hint separate so noscript styling can hide it.
+  // Translate the interactive subtitle as a single sentence.
+  const subtitle=$('#g-consensus .consensus-rank-hint')?.parentElement;
+  if(subtitle)subtitle.textContent=subtitle.textContent;
+  for(const rank of $$('#g-consensus a[data-rank-href]'))
+    rank.href=rank.dataset.rankHref;
   const lang = (zh,en) => document.documentElement.lang === 'en' ? en : zh;
   const color = {teal:'#216b66', blue:'#345875', amber:'#a17029', ink:'#182d3b', red:'#a24e45', grid:'#dcd7cc'};
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -5040,6 +5214,7 @@ const outlookArt = (data => {
           {duration:420,delay:Math.min(140,i*33),fill:'backwards',easing:'cubic-bezier(.2,.68,.24,1)'});
     });
   }
+  const art={$, $$, lang, color, reduce, flat, printMode, small, clamp, pct, numeric, sign, series, el, line, text, dot, svg, gradient, lineKey, points, path, area, reveal};
   const cover=$('.cover-curve');
   let quarter=4,tenor=2,paired=false,recent=false;
   const fwd=data.market.forward;
@@ -5134,31 +5309,28 @@ const outlookArt = (data => {
   }
   function setupCover(){
     // Always the year-end summary, independent of the selected quarter.
-    const after=data.post[3][2],f=fwd.levels['10Y'][3],diff=after.median-f;
-    const stamp=new Date(fwd.date+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
-    const gap=Math.abs(Math.round(diff*1000)/10)+' bp';
-    const move=lang(diff===0?'與同日遠期持平':`較同日遠期${diff<0?'低':'高'} ${gap}`,
-                    diff===0?'equal to the forward':`${gap} ${diff<0?'below':'above'} the same-day forward`);
-    const gapSpot=Math.abs(Math.round((after.median-fwd.spot[2])*1000)/10);
-    const spotText=!gapSpot?lang(`與 ${day(fwd.date)} 現券報價持平`,`matches the ${stamp} spot quote`):
-      lang(`與 ${day(fwd.date)} 現券相差 ${gapSpot} bp`,`is ${gapSpot} bp from ${stamp} spot`);
-    const dek=$('.cover-dek'), first=data.post[0][2], allEnd=data.curve[4][2];
-    const distance=Math.round((after.median-allEnd.median)*1000)/10;
-    const comparison=distance===0?lang('與全體持平','matches the full sample'):
-      lang(`比全體${distance>0?'高':'低'} ${Math.abs(distance)} bp`,`is ${Math.abs(distance)} bp ${distance>0?'above':'below'} the full sample`);
+    const dek=$('.cover-dek'), first=data.post[0][2], after=data.post[3][2], allEnd=data.curve[4][2];
+    const current=spot[2], distance=bp(allEnd.median-current);
+    const sampleSize=lang(allEnd.n+' 組','n='+allEnd.n);
     // The summary compares medians at two dates. Each button selects the
     // matching sample, quarter and tenor without changing the default universe.
     const endpoint=(q,item)=>{
       const base=lang('會後十年券中位數','Post-Fed ten-year median');
       const count=lang(item.n+' 組','n='+item.n);
+      const basis=lang('會後樣本採各季季末點位。','The post-FOMC sample uses quarter-end forecasts.');
       return `<button class="cover-endpoint" type="button" data-endpoint="${q}"
-        aria-controls="cover-curve-art" aria-label="${lang('檢視','Show')} Q${q} · ${base} · ${pct(item.median)} · ${count}">
+        aria-controls="cover-curve-art" title="${basis}"
+        aria-label="${lang('檢視','Show')} Q${q} · ${base} · ${pct(item.median)} · ${count} · ${basis}">
         <span>Q${q} <small>${count}</small></span><b>${pct(item.median)}</b></button>`;
     };
-    dek.innerHTML=`<span class="cover-claim">${lang('Fed 決議後的十年期美債預測中位數','Ten-year Treasury medians after the Fed meeting')}</span>
-      <span class="cover-change">${endpoint(1,first)}<span class="endpoint-gap"><b>${bp(after.median-first.median)}</b><i aria-hidden="true"></i></span>${endpoint(4,after)}</span>
-      <span class="cover-meaning">${lang(`年底全體 ${allEnd.n} 組的中位數為 <b>${pct(allEnd.median)}</b>。會後中位數${comparison}，${spotText}，${move}。`,
-        `The post-meeting Q4 median ${comparison} (<b>${pct(allEnd.median)}</b>, n=${allEnd.n}). It ${spotText} and is ${move}.`)}</span>`;
+    dek.innerHTML=`<span class="cover-claim">${lang('2027 年底十年期美債共識','2027 year-end 10-year Treasury consensus')}</span>
+      <span class="cover-headline"><b class="cover-median">${pct(allEnd.median)}</b><span class="cover-baseline">
+        <span>${lang('全體 '+sampleSize,'All · '+sampleSize)}</span>
+        <span>${lang('較 '+observation+' 美債','vs '+observation+' UST')} ${pct(current)} <b>${distance}</b></span>
+      </span></span>
+      <span class="cover-post"><span>${lang('會後樣本','Post-FOMC')}</span>
+        <span class="cover-change">${endpoint(1,first)}<span class="endpoint-gap"><b>${bp(after.median-first.median)}</b><i aria-hidden="true"></i></span>${endpoint(4,after)}</span>
+      </span>`;
     for(const button of $$('.cover-endpoint',dek)){
       button.addEventListener('click',()=>{
         paired=false;recent=true;tenor=2;switchCurve(Number(button.dataset.endpoint));
@@ -5207,10 +5379,18 @@ const outlookArt = (data => {
     coverLanguage=document.documentElement.lang;
     setupCover();
   });
-  return {$, $$, lang, color, reduce, flat, printMode, small, clamp, pct, numeric, sign, series, el, line, text, dot, svg, gradient, lineKey, points, path, area, reveal};
+  return art;
 })({"curve":[[{"median":4.725,"n":8,"low":4.5,"high":4.9,"p25":4.6,"p75":4.8125,"avg":4.7125},{"median":4.8,"n":7,"low":4.6,"high":5.0,"p25":4.75,"p75":4.9,"avg":4.8143},{"median":5.0,"n":13,"low":4.75,"high":5.25,"p25":4.95,"p75":5.05,"avg":5.0},{"median":5.4,"n":6,"low":5.3,"high":5.65,"p25":5.35,"p75":5.45,"avg":5.425}],[{"median":4.7,"n":14,"low":4.5,"high":4.95,"p25":4.62125,"p75":4.8875,"avg":4.7282},{"median":4.9,"n":10,"low":4.7,"high":5.0,"p25":4.8,"p75":4.95,"avg":4.875},{"median":5.0,"n":23,"low":4.63,"high":5.3,"p25":4.925,"p75":5.1125,"avg":5.0259},{"median":5.4,"n":10,"low":5.3,"high":5.65,"p25":5.38125,"p75":5.55,"avg":5.4575}],[{"median":4.605,"n":14,"low":4,"high":5.15,"p25":4.3875,"p75":4.7,"avg":4.565},{"median":4.75,"n":10,"low":4.45,"high":5.1,"p25":4.65,"p75":4.8875,"avg":4.765},{"median":4.9,"n":25,"low":4.5,"high":5.47,"p25":4.85,"p75":5.0,"avg":4.9608},{"median":5.375,"n":8,"low":5.25,"high":5.7,"p25":5.3,"p75":5.475,"avg":5.4125}],[{"median":4.6,"n":13,"low":4,"high":5.1,"p25":4.2,"p75":4.7,"avg":4.4769},{"median":4.65,"n":9,"low":4.3,"high":5.05,"p25":4.4,"p75":4.9,"avg":4.6611},{"median":4.875,"n":26,"low":4.38,"high":5.5,"p25":4.8,"p75":4.975,"avg":4.9038},{"median":5.35,"n":8,"low":5.2,"high":5.65,"p25":5.2375,"p75":5.475,"avg":5.375}],[{"median":4.425,"n":18,"low":3.85,"high":5.05,"p25":4.03125,"p75":4.6,"avg":4.3792},{"median":4.45,"n":12,"low":3.85,"high":5.0,"p25":4.3,"p75":4.8125,"avg":4.5125},{"median":4.8,"n":42,"low":4.25,"high":5.47,"p25":4.7125,"p75":4.9875,"avg":4.8201},{"median":5.25,"n":13,"low":5.05,"high":5.625,"p25":5.1,"p75":5.5,"avg":5.3058}]],"market":{"date":"2026-12-11","source":"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202612","display":"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612","title":"U.S. Treasury · Daily Treasury Par Yield Curve Rates","par":[4.74,4.73,4.88,5.26],"slope":14,"longSlope":38,"forward":{"date":"2026-12-10","source":"UC-FI-20261210","url":"https://www.the-investment-institute.unicredit.eu/fileadmin/TheInstitute/BottomLine/Forecasts_FI_e.pdf?v=20260925","levels":{"2Y":[4.78,4.78,4.77,4.76],"10Y":[4.96,4.99,5.01,5.04]},"spot":[4.73,4.74,4.9,5.29],"slope":[18.0,21.0,24.0,28.0]}},"post":[[{"median":4.875,"n":6,"low":4.625,"high":4.95,"p25":4.775,"p75":4.9,"avg":4.8292},{"median":4.95,"n":5,"low":4.9,"high":5.0,"p25":4.9,"p75":5.0,"avg":4.95},{"median":5.1,"n":7,"low":4.9,"high":5.25,"p25":5.025,"p75":5.1625,"avg":5.0893},{"median":5.4,"n":6,"low":5.3,"high":5.65,"p25":5.38125,"p75":5.5125,"avg":5.4458}],[{"median":4.7,"n":5,"low":4.5,"high":5.15,"p25":4.7,"p75":4.85,"avg":4.78},{"median":4.85,"n":5,"low":4.65,"high":5.1,"p25":4.8,"p75":4.95,"avg":4.87},{"median":5.0,"n":6,"low":4.85,"high":5.2,"p25":4.925,"p75":5.0375,"avg":5.0},{"median":5.35,"n":5,"low":5.25,"high":5.55,"p25":5.3,"p75":5.45,"avg":5.38}],[{"median":4.8,"n":5,"low":4.25,"high":5.1,"p25":4.35,"p75":4.85,"avg":4.67},{"median":4.9,"n":5,"low":4.4,"high":5.05,"p25":4.65,"p75":4.95,"avg":4.79},{"median":4.9,"n":6,"low":4.75,"high":5.2,"p25":4.9,"p75":5.0125,"avg":4.95},{"median":5.3,"n":5,"low":5.2,"high":5.55,"p25":5.25,"p75":5.4,"avg":5.34}],[{"median":4.4375,"n":6,"low":3.9,"high":5.05,"p25":4.03125,"p75":4.825,"avg":4.4458},{"median":4.85,"n":5,"low":4.3,"high":5.0,"p25":4.4,"p75":4.95,"avg":4.7},{"median":4.9,"n":7,"low":4.65,"high":5.15,"p25":4.8125,"p75":5.025,"avg":4.9107},{"median":5.325,"n":6,"low":5.05,"high":5.625,"p25":5.125,"p75":5.4875,"avg":5.3208}]],"matched":[{"before":[{"median":4.8,"n":5,"low":4.6,"high":4.9,"p25":4.75,"p75":4.85,"avg":4.78},{"median":4.9,"n":5,"low":4.75,"high":5.0,"p25":4.75,"p75":4.9,"avg":4.86},{"median":5.05,"n":5,"low":4.9,"high":5.25,"p25":5.0,"p75":5.05,"avg":5.05},{"median":5.35,"n":5,"low":5.3,"high":5.65,"p25":5.35,"p75":5.45,"avg":5.42}],"now":[{"median":4.85,"n":5,"low":4.5,"high":4.95,"p25":4.75,"p75":4.9,"avg":4.79},{"median":4.9,"n":5,"low":4.7,"high":5.0,"p25":4.9,"p75":4.95,"avg":4.89},{"median":5.1,"n":5,"low":4.95,"high":5.25,"p25":5.05,"p75":5.1,"avg":5.09},{"median":5.4,"n":5,"low":5.3,"high":5.65,"p25":5.4,"p75":5.6,"avg":5.47}]},{"before":[{"median":4.8,"n":8,"low":4.5,"high":4.95,"p25":4.675,"p75":4.9,"avg":4.7688},{"median":4.9,"n":8,"low":4.7,"high":5.0,"p25":4.7875,"p75":4.9625,"avg":4.875},{"median":5.1,"n":8,"low":4.9,"high":5.25,"p25":5.025,"p75":5.1625,"avg":5.0875},{"median":5.475,"n":8,"low":5.3,"high":5.65,"p25":5.3875,"p75":5.5625,"avg":5.475}],"now":[{"median":4.7,"n":8,"low":4.2,"high":5.15,"p25":4.5,"p75":4.775,"avg":4.6688},{"median":4.825,"n":8,"low":4.45,"high":5.1,"p25":4.65,"p75":4.9125,"avg":4.7938},{"median":5.0,"n":8,"low":4.8,"high":5.35,"p25":4.8875,"p75":5.0875,"avg":5.0188},{"median":5.375,"n":8,"low":5.25,"high":5.7,"p25":5.3,"p75":5.475,"avg":5.4125}]},{"before":[{"median":4.7,"n":8,"low":4.2,"high":5.15,"p25":4.5,"p75":4.775,"avg":4.6688},{"median":4.825,"n":8,"low":4.45,"high":5.1,"p25":4.65,"p75":4.9125,"avg":4.7938},{"median":5.0,"n":8,"low":4.8,"high":5.35,"p25":4.8875,"p75":5.0875,"avg":5.0188},{"median":5.375,"n":8,"low":5.25,"high":5.7,"p25":5.3,"p75":5.475,"avg":5.4125}],"now":[{"median":4.475,"n":8,"low":4.05,"high":5.1,"p25":4.2375,"p75":4.8125,"avg":4.525},{"median":4.7,"n":8,"low":4.3,"high":5.05,"p25":4.3875,"p75":4.9125,"avg":4.6688},{"median":4.9,"n":8,"low":4.75,"high":5.2,"p25":4.7875,"p75":5.0875,"avg":4.9438},{"median":5.35,"n":8,"low":5.2,"high":5.65,"p25":5.2375,"p75":5.475,"avg":5.375}]},{"before":[{"median":4.475,"n":8,"low":4.05,"high":5.1,"p25":4.2375,"p75":4.8125,"avg":4.525},{"median":4.7,"n":8,"low":4.3,"high":5.05,"p25":4.3875,"p75":4.9125,"avg":4.6688},{"median":4.9,"n":8,"low":4.75,"high":5.2,"p25":4.7875,"p75":5.0875,"avg":4.9438},{"median":5.35,"n":8,"low":5.2,"high":5.65,"p25":5.2375,"p75":5.475,"avg":5.375}],"now":[{"median":4.15,"n":8,"low":3.85,"high":5.05,"p25":3.8875,"p75":4.775,"avg":4.3188},{"median":4.475,"n":8,"low":3.85,"high":5.0,"p25":4.2875,"p75":4.875,"avg":4.5188},{"median":4.825,"n":8,"low":4.6,"high":5.15,"p25":4.65,"p75":5.025,"avg":4.85},{"median":5.275,"n":8,"low":5.05,"high":5.5,"p25":5.1,"p75":5.4625,"avg":5.2813}]}]});
 </script>
-<section id="g-consensus" class="consensus-strip" aria-labelledby="g-consensus-title"><h2 class="consensus-title" id="g-consensus-title"><span data-i18n-unit>共識數字</span><small data-i18n-unit>全體預測中位數，點選數字比較</small></h2><div class="g-focus-grid"><a class="g-focus-card g-focus-static" data-key="fed" href="?metric=fed#g-numbers" data-compare-metric="fed" data-stat-key="fed" data-statistic="median" data-period="2027Q4" data-count="36" data-value="4.5"><b class="g-focus-name">Fed 政策利率上限</b><strong class="g-focus-value g-value">4.50%</strong><small class="g-focus-meta">36 組</small></a><a class="g-focus-card g-focus-static" data-key="ust-2y" href="?metric=ust-2y#g-numbers" data-compare-metric="ust-2y" data-stat-key="ust-2y" data-statistic="median" data-period="2027Q4" data-count="18" data-value="4.425"><b class="g-focus-name">美債 2Y</b><strong class="g-focus-value g-value">4.43%</strong><small class="g-focus-meta">18 組</small></a><a class="g-focus-card g-focus-static" data-key="ust-10y" href="?metric=ust-10y#g-numbers" data-compare-metric="ust-10y" data-stat-key="ust-10y" data-statistic="median" data-period="2027Q4" data-count="42" data-value="4.8"><b class="g-focus-name">美債 10Y</b><strong class="g-focus-value g-value">4.80%</strong><small class="g-focus-meta">42 組</small></a><a class="g-focus-card g-focus-static" data-key="ust-30y" href="?metric=ust-30y#g-numbers" data-compare-metric="ust-30y" data-stat-key="ust-30y" data-statistic="median" data-period="2027Q4" data-count="13" data-value="5.25"><b class="g-focus-name">美債 30Y</b><strong class="g-focus-value g-value">5.25%</strong><small class="g-focus-meta">13 組</small></a><a class="g-focus-card g-focus-static" data-key="2s10s" href="?metric=2s10s#g-numbers" data-compare-metric="2s10s" data-stat-key="2s10s" data-statistic="median" data-period="2027Q4" data-count="16" data-value="40.0"><b class="g-focus-name">2s10s</b><strong class="g-focus-value g-value">40 bp</strong><small class="g-focus-meta">16 組</small></a><a class="g-focus-card g-focus-static" data-key="eur-usd" href="?metric=eur-usd#g-numbers" data-compare-metric="eur-usd" data-stat-key="eur-usd" data-statistic="median" data-period="2027Q4" data-count="32" data-value="1.15"><b class="g-focus-name">EUR/USD</b><strong class="g-focus-value g-value">1.15</strong><small class="g-focus-meta">32 組</small></a><a class="g-focus-card g-focus-static" data-key="usd-jpy" href="?metric=usd-jpy#g-numbers" data-compare-metric="usd-jpy" data-stat-key="usd-jpy" data-statistic="median" data-period="2027Q4" data-count="31" data-value="152.0"><b class="g-focus-name">USD/JPY</b><strong class="g-focus-value g-value">152</strong><small class="g-focus-meta">31 組</small></a><a class="g-focus-card g-focus-static" data-key="us-gdp" href="?metric=us-gdp#g-numbers" data-compare-metric="us-gdp" data-stat-key="us-gdp" data-statistic="median" data-period="2027" data-count="42" data-value="2.2"><b class="g-focus-name">美國 GDP</b><strong class="g-focus-value g-value">2.20%</strong><small class="g-focus-meta">42 組</small></a></div><p class="consensus-note">美國 GDP 為全年成長，其餘為年底附近預測。同一研究團隊每項只計一次，觀點不同的團隊分列。2s10s 取同一來源的利差。</p></section>
+<section class="stance-overview" aria-labelledby="stance-overview-title">
+      <header class="overview-section-head"><h2 id="stance-overview-title">十四個議題，觀點集中在哪裡</h2>
+        <p>每條是該議題全部觀點的占比</p></header>
+      <div class="stance-overview-grid" style="--stance-rows:7"><a class="stance-overview-row" href="#theme-fed" data-theme="fed"><span class="stance-overview-name"><b>Fed 路徑</b> <small><span class="stance-full-count">34 則</span><span class="stance-compact-count">34則</span></small></span><span class="stance-stack"><span class="stance-segment" data-position="cut" data-count="9" data-tone="cool" style="--votes:9" role="img" aria-label="年內轉向降息 · 9 個觀點" title="年內轉向降息 · 9 個觀點"><b data-i18n-unit>9</b></span><span class="stance-segment" data-position="hold" data-count="8" data-tone="neutral" style="--votes:8" role="img" aria-label="年內持平／未列升 · 8 個觀點" title="年內持平／未列升 · 8 個觀點"><b data-i18n-unit>8</b></span><span class="stance-segment" data-position="once" data-count="8" data-tone="warm-light" style="--votes:8" role="img" aria-label="年內再升一次 · 8 個觀點" title="年內再升一次 · 8 個觀點"><b data-i18n-unit>8</b></span><span class="stance-segment" data-position="multi" data-count="9" data-tone="warm" style="--votes:9" role="img" aria-label="年內再升兩次以上 · 9 個觀點" title="年內再升兩次以上 · 9 個觀點"><b data-i18n-unit>9</b></span></span><span class="stance-overview-summary"><span class="stance-tie-prefix" data-i18n-unit>各占</span> <b>26%</b><span class="stance-tie-long" data-i18n-unit>，兩邊並列</span><span class="stance-tie-short" data-i18n-unit> 並列</span></span></a><a class="stance-overview-row" href="#theme-us-macro" data-theme="us-macro"><span class="stance-overview-name"><b>美國總經</b> <small><span class="stance-full-count">22 則</span><span class="stance-compact-count">22則</span></small></span><span class="stance-stack"><span class="stance-segment" data-position="slow" data-count="2" data-tone="cool" style="--votes:2" role="img" aria-label="成長放緩 · 2 個觀點" title="成長放緩 · 2 個觀點"><b data-i18n-unit>2</b></span><span class="stance-segment" data-position="soft" data-count="11" data-tone="neutral" style="--votes:11" role="img" aria-label="續擴張／軟著陸 · 11 個觀點" title="續擴張／軟著陸 · 11 個觀點"><b data-i18n-unit>軟著陸 11</b></span><span class="stance-segment" data-position="hot" data-count="9" data-tone="warm" style="--votes:9" role="img" aria-label="通膨黏著／偏熱 · 9 個觀點" title="通膨黏著／偏熱 · 9 個觀點"><b data-i18n-unit>9</b></span></span><span class="stance-overview-summary"><b>50%</b> <span>軟著陸</span></span></a><a class="stance-overview-row" href="#theme-duration" data-theme="duration"><span class="stance-overview-name"><b>存續期間</b> <small><span class="stance-full-count">37 則</span><span class="stance-compact-count">37則</span></small></span><span class="stance-stack"><span class="stance-segment" data-position="long" data-count="9" data-tone="cool" style="--votes:9" role="img" aria-label="偏長／看利率降 · 9 個觀點" title="偏長／看利率降 · 9 個觀點"><b data-i18n-unit>9</b></span><span class="stance-segment" data-position="middle" data-count="8" data-tone="neutral" style="--votes:8" role="img" aria-label="中性／偏中段 · 8 個觀點" title="中性／偏中段 · 8 個觀點"><b data-i18n-unit>8</b></span><span class="stance-segment" data-position="short" data-count="20" data-tone="warm" style="--votes:20" role="img" aria-label="偏短／長端承壓 · 20 個觀點" title="偏短／長端承壓 · 20 個觀點"><b data-i18n-unit>偏短 20</b></span></span><span class="stance-overview-summary"><b>54%</b> <span>偏短</span></span></a><a class="stance-overview-row" href="#theme-curve" data-theme="curve"><span class="stance-overview-name"><b>曲線</b> <small><span class="stance-full-count">21 則</span><span class="stance-compact-count">21則</span></small></span><span class="stance-stack"><span class="stance-segment" data-position="flat" data-count="1" data-tone="cool" style="--votes:1" role="img" aria-label="偏平／倒掛 · 1 個觀點" title="偏平／倒掛 · 1 個觀點"><b data-i18n-unit>1</b></span><span class="stance-segment" data-position="relative" data-count="4" data-tone="neutral" style="--votes:4" role="img" aria-label="中性／相對價值 · 4 個觀點" title="中性／相對價值 · 4 個觀點"><b data-i18n-unit>4</b></span><span class="stance-segment" data-position="steep" data-count="16" data-tone="warm" style="--votes:16" role="img" aria-label="偏陡／長端承壓 · 16 個觀點" title="偏陡／長端承壓 · 16 個觀點"><b data-i18n-unit>偏陡 16</b></span></span><span class="stance-overview-summary" data-concentrated><b>76%</b> <span>偏陡</span></span></a><a class="stance-overview-row" href="#theme-ig" data-theme="ig"><span class="stance-overview-name"><b>IG 信用</b> <small><span class="stance-full-count">29 則</span><span class="stance-compact-count">29則</span></small></span><span class="stance-stack"><span class="stance-segment" data-position="add" data-count="6" data-tone="cool" style="--votes:6" role="img" aria-label="偏多／加碼 · 6 個觀點" title="偏多／加碼 · 6 個觀點"><b data-i18n-unit>6</b></span><span class="stance-segment" data-position="select" data-count="18" data-tone="neutral" style="--votes:18" role="img" aria-label="持有／精選減風險 · 18 個觀點" title="持有／精選減風險 · 18 個觀點"><b data-i18n-unit>精選 18</b></span><span class="stance-segment" data-position="reduce" data-count="5" data-tone="warm" style="--votes:5" role="img" aria-label="偏空／減碼 · 5 個觀點" title="偏空／減碼 · 5 個觀點"><b data-i18n-unit>5</b></span></span><span class="stance-overview-summary" data-concentrated><b>62%</b> <span>精選</span></span></a><a class="stance-overview-row" href="#theme-hy" data-theme="hy"><span class="stance-overview-name"><b>高收益債</b> <small><span class="stance-full-count">20 則</span><span class="stance-compact-count">20則</span></small></span><span class="stance-stack"><span class="stance-segment" data-position="add" data-count="6" data-tone="cool" style="--votes:6" role="img" aria-label="偏多／違約改善 · 6 個觀點" title="偏多／違約改善 · 6 個觀點"><b data-i18n-unit>6</b></span><span class="stance-segment" data-position="select" data-count="10" data-tone="neutral" style="--votes:10" role="img" aria-label="精選／弱券承壓 · 10 個觀點" title="精選／弱券承壓 · 10 個觀點"><b data-i18n-unit>精選 10</b></span><span class="stance-segment" data-position="reduce" data-count="4" data-tone="warm" style="--votes:4" role="img" aria-label="防禦／違約轉差 · 4 個觀點" title="防禦／違約轉差 · 4 個觀點"><b data-i18n-unit>4</b></span></span><span class="stance-overview-summary"><b>50%</b> <span>精選</span></span></a><a class="stance-overview-row" href="#theme-ai-funding" data-theme="ai-funding"><span class="stance-overview-name"><b>AI 融資</b> <small><span class="stance-full-count">26 則</span><span class="stance-compact-count">26則</span></small></span><span class="stance-stack"><span class="stance-segment" data-position="supply" data-count="12" data-tone="cat-1" style="--votes:12" role="img" aria-label="融資需求擴張 · 12 個觀點" title="融資需求擴張 · 12 個觀點"><b data-i18n-unit>擴張 12</b></span><span class="stance-segment" data-position="cashflow" data-count="8" data-tone="cat-3" style="--votes:8" role="img" aria-label="償債與回報承壓 · 8 個觀點" title="償債與回報承壓 · 8 個觀點"><b data-i18n-unit>8</b></span><span class="stance-segment" data-position="repricing" data-count="6" data-tone="cat-2" style="--votes:6" role="img" aria-label="供給需更高溢酬 · 6 個觀點" title="供給需更高溢酬 · 6 個觀點"><b data-i18n-unit>6</b></span></span><span class="stance-overview-summary"><b>46%</b> <span>擴張</span></span></a><a class="stance-overview-row" href="#theme-europe" data-theme="europe"><span class="stance-overview-name"><b>歐英</b> <small><span class="stance-full-count">12 則</span><span class="stance-compact-count">12則</span></small></span><span class="stance-stack"><span class="stance-segment" data-position="cut" data-count="4" data-tone="cool" style="--votes:4" role="img" aria-label="至少一方轉降 · 4 個觀點" title="至少一方轉降 · 4 個觀點"><b data-i18n-unit>4</b></span><span class="stance-segment" data-position="hold" data-count="2" data-tone="neutral" style="--votes:2" role="img" aria-label="觀察央行持平 · 2 個觀點" title="觀察央行持平 · 2 個觀點"><b data-i18n-unit>2</b></span><span class="stance-segment" data-position="hike" data-count="6" data-tone="warm" style="--votes:6" role="img" aria-label="至少一方續升 · 6 個觀點" title="至少一方續升 · 6 個觀點"><b data-i18n-unit>續升 6</b></span></span><span class="stance-overview-summary"><b>50%</b> <span>續升</span></span></a><a class="stance-overview-row" href="#theme-usd-fx" data-theme="usd-fx"><span class="stance-overview-name"><b>美元匯率</b> <small><span class="stance-full-count">20 則</span><span class="stance-compact-count">20則</span></small></span><span class="stance-stack"><span class="stance-segment" data-position="down" data-count="12" data-tone="cool" style="--votes:12" role="img" aria-label="美元偏弱 · 12 個觀點" title="美元偏弱 · 12 個觀點"><b data-i18n-unit>美元弱 12</b></span><span class="stance-segment" data-position="mixed" data-count="5" data-tone="neutral" style="--votes:5" role="img" aria-label="中性／幣別分化 · 5 個觀點" title="中性／幣別分化 · 5 個觀點"><b data-i18n-unit>5</b></span><span class="stance-segment" data-position="up" data-count="3" data-tone="warm" style="--votes:3" role="img" aria-label="美元偏強 · 3 個觀點" title="美元偏強 · 3 個觀點"><b data-i18n-unit>3</b></span></span><span class="stance-overview-summary" data-concentrated><b>60%</b> <span>美元弱</span></span></a><a class="stance-overview-row" href="#theme-japan" data-theme="japan"><span class="stance-overview-name"><b>日本</b> <small><span class="stance-full-count">14 則</span><span class="stance-compact-count">14則</span></small></span><span class="stance-stack"><span class="stance-segment" data-position="slow" data-count="5" data-tone="cool" style="--votes:5" role="img" aria-label="低於2%或慢升 · 5 個觀點" title="低於2%或慢升 · 5 個觀點"><b data-i18n-unit>5</b></span><span class="stance-segment" data-position="base" data-count="7" data-tone="warm-light" style="--votes:7" role="img" aria-label="利率升至2% · 7 個觀點" title="利率升至2% · 7 個觀點"><b data-i18n-unit>升至 2% 7</b></span><span class="stance-segment" data-position="fast" data-count="2" data-tone="warm" style="--votes:2" role="img" aria-label="年內升逾2% · 2 個觀點" title="年內升逾2% · 2 個觀點"><b data-i18n-unit>2</b></span></span><span class="stance-overview-summary"><b>50%</b> <span>升至 2%</span></span></a><a class="stance-overview-row" href="#theme-em-asia" data-theme="em-asia"><span class="stance-overview-name"><b>新興亞洲</b> <small><span class="stance-full-count">21 則</span><span class="stance-compact-count">21則</span></small></span><span class="stance-stack"><span class="stance-segment" data-position="broad" data-count="9" data-tone="cat-3" style="--votes:9" role="img" aria-label="正向／未指定幣別 · 9 個觀點" title="正向／未指定幣別 · 9 個觀點"><b data-i18n-unit>偏多 9</b></span><span class="stance-segment" data-position="local" data-count="5" data-tone="cat-1" style="--votes:5" role="img" aria-label="偏好本幣債 · 5 個觀點" title="偏好本幣債 · 5 個觀點"><b data-i18n-unit>5</b></span><span class="stance-segment" data-position="cautious" data-count="5" data-tone="cat-4" style="--votes:5" role="img" aria-label="中性／審慎 · 5 個觀點" title="中性／審慎 · 5 個觀點"><b data-i18n-unit>5</b></span><span class="stance-segment" data-position="hard" data-count="2" data-tone="cat-2" style="--votes:2" role="img" aria-label="偏好外幣債 · 2 個觀點" title="偏好外幣債 · 2 個觀點"><b data-i18n-unit>2</b></span></span><span class="stance-overview-summary"><b>43%</b> <span>偏多</span></span></a><a class="stance-overview-row" href="#theme-allocation" data-theme="allocation"><span class="stance-overview-name"><b>資產配置</b> <small><span class="stance-full-count">14 則</span><span class="stance-compact-count">14則</span></small></span><span class="stance-stack"><span class="stance-segment" data-position="bonds" data-count="6" data-tone="cat-1" style="--votes:6" role="img" aria-label="偏核心債券 · 6 個觀點" title="偏核心債券 · 6 個觀點"><b data-i18n-unit>核心債 6</b></span><span class="stance-segment" data-position="balanced" data-count="4" data-tone="cat-2" style="--votes:4" role="img" aria-label="分散／情境配置 · 4 個觀點" title="分散／情境配置 · 4 個觀點"><b data-i18n-unit>4</b></span><span class="stance-segment" data-position="equities" data-count="3" data-tone="cat-3" style="--votes:3" role="img" aria-label="偏股票風險 · 3 個觀點" title="偏股票風險 · 3 個觀點"><b data-i18n-unit>3</b></span><span class="stance-segment" data-position="alternatives" data-count="1" data-tone="cat-4" style="--votes:1" role="img" aria-label="偏另類／實質資產 · 1 個觀點" title="偏另類／實質資產 · 1 個觀點"><b data-i18n-unit>1</b></span></span><span class="stance-overview-summary"><b>43%</b> <span>核心債</span></span></a><a class="stance-overview-row" href="#theme-risks" data-theme="risks"><span class="stance-overview-name"><b>尾部風險</b> <small><span class="stance-full-count">40 則</span><span class="stance-compact-count">40則</span></small></span><span class="stance-stack"><span class="stance-segment" data-position="energy" data-count="12" data-tone="cat-1" style="--votes:12" role="img" aria-label="能源／地緣衝擊 · 12 個觀點" title="能源／地緣衝擊 · 12 個觀點"><b data-i18n-unit>地緣 12</b></span><span class="stance-segment" data-position="ai" data-count="11" data-tone="cat-3" style="--votes:11" role="img" aria-label="AI回報／融資落空 · 11 個觀點" title="AI回報／融資落空 · 11 個觀點"><b data-i18n-unit>11</b></span><span class="stance-segment" data-position="fiscal" data-count="10" data-tone="cat-2" style="--votes:10" role="img" aria-label="財政／公債承接 · 10 個觀點" title="財政／公債承接 · 10 個觀點"><b data-i18n-unit>10</b></span><span class="stance-segment" data-position="policy" data-count="7" data-tone="cat-4" style="--votes:7" role="img" aria-label="政策限制／成長失速 · 7 個觀點" title="政策限制／成長失速 · 7 個觀點"><b data-i18n-unit>7</b></span></span><span class="stance-overview-summary"><b>30%</b> <span>地緣</span></span></a><a class="stance-overview-row" href="#theme-private" data-theme="private"><span class="stance-overview-name"><b>私募信用</b> <small><span class="stance-full-count">25 則</span><span class="stance-compact-count">25則</span></small></span><span class="stance-stack"><span class="stance-segment" data-position="add" data-count="1" data-tone="cool" style="--votes:1" role="img" aria-label="跨公私募配置 · 1 個觀點" title="跨公私募配置 · 1 個觀點"><b data-i18n-unit>1</b></span><span class="stance-segment" data-position="structure" data-count="15" data-tone="neutral" style="--votes:15" role="img" aria-label="偏好擔保與結構 · 15 個觀點" title="偏好擔保與結構 · 15 個觀點"><b data-i18n-unit>擔保 15</b></span><span class="stance-segment" data-position="caution" data-count="9" data-tone="warm" style="--votes:9" role="img" aria-label="審慎評價與流動性 · 9 個觀點" title="審慎評價與流動性 · 9 個觀點"><b data-i18n-unit>9</b></span></span><span class="stance-overview-summary" data-concentrated><b>60%</b> <span>擔保</span></span></a></div>
+      <p class="stance-overview-key"><span><i data-tone="cool"></i><i data-tone="neutral"></i><i data-tone="warm"></i>
+        <span data-i18n-unit>有方向的議題，從左到右依各題排列，例如利率從低到高、信用從偏多到偏空</span></span>
+        <span><i data-tone="cat-1"></i><i data-tone="cat-2"></i><i data-tone="cat-3"></i>
+        <span data-i18n-unit>其他議題只分類，順序不代表高低</span></span></p>
+    </section>
 <section id="highlights" class="highlights scroll-essay" data-story="brief" aria-labelledby="highlights-title"><h2 id="highlights-title">本期重點</h2><ol class="highlight-list"><li class="highlight" data-chapter="macro"><a class="highlight-link" href="#macro"><span class="highlight-chapter"><span class="chapter-number" data-i18n-skip>02</span> <span data-i18n-unit>總經與貨幣政策</span></span><strong class="highlight-thesis" data-i18n-unit>會後的利率預測更接近 Fed</strong></a><p class="highlight-support">36 組 2027 年底上限預測的中位數為 4.50%，比 12 月點陣圖換算的 4.75% 低一碼。只看決議後公布的 8 組，中位數是 4.625%，差距縮到 12.5 bp。短券到期後，能否繼續鎖住高利率，要看通膨何時降溫。</p></li><li class="highlight" data-chapter="rates"><a class="highlight-link" href="#rates"><span class="highlight-chapter"><span class="chapter-number" data-i18n-skip>03</span> <span data-i18n-unit>利率與殖利率曲線</span></span><strong class="highlight-thesis" data-i18n-unit>十年券殖利率回落，曲線仍可變陡</strong></a><p class="highlight-support">首末季能配對的 19 組十年期預測，15 組在第四季較低。年底附近的 16 組美債曲線中有 15 組正斜率。若短端降得更快，中段債券有機會賺價差，短債到期後的再投資收益卻會下降。</p></li><li class="highlight" data-chapter="credit"><a class="highlight-link" href="#credit"><span class="highlight-chapter"><span class="chapter-number" data-i18n-skip>04</span> <span data-i18n-unit>信用利差與違約</span></span><strong class="highlight-thesis" data-i18n-unit>投資級看新券折讓，高收益債看換券成本</strong></a><p class="highlight-support">29 則投資級觀點中，18 則偏向持有或精選。長債密集發行時，新券讓利會壓低舊券價格。低評級公司即使獲利持平，換券後增加的利息也會吃掉還本金的現金。</p></li><li class="highlight" data-chapter="ai"><a class="highlight-link" href="#ai"><span class="highlight-chapter"><span class="chapter-number" data-i18n-skip>05</span> <span data-i18n-unit>AI 投資與融資</span></span><strong class="highlight-thesis" data-i18n-unit>AI 建設的兩道關卡是發債與收款</strong></a><p class="highlight-support">26 則融資觀點中，12 則聚焦籌資規模，另有 8 則關心償債與投資回報。大型平台先發長債，新券得給多少折讓取決於買盤。租賃業者靠出租算力還債，風險在租約先到期、設備卻還沒攤完。</p></li><li class="highlight" data-chapter="fiscal"><a class="highlight-link" href="#fiscal"><span class="highlight-chapter"><span class="chapter-number" data-i18n-skip>06</span> <span data-i18n-unit>歐洲、財政供給與能源</span></span><strong class="highlight-thesis" data-i18n-unit>短率看油價，長率看誰要接手新債</strong></a><p class="highlight-support">15 組年底附近的 Brent 預測為每桶 65–85 美元，中位數為 75 美元。若漲價傳到薪資與服務，央行可能再升息，或延後首次降息。若政府縮短發行期限，即使借得更多，市場承接的久期也可能減少。</p></li><li class="highlight" data-chapter="fx"><a class="highlight-link" href="#fx"><span class="highlight-chapter"><span class="chapter-number" data-i18n-skip>07</span> <span data-i18n-unit>匯率、日本與亞洲</span></span><strong class="highlight-thesis" data-i18n-unit>美元走弱，未必伴隨美歐政策利差縮小</strong></a><p class="highlight-support">從第一季到第四季，13 組 EUR/USD 預測中有 11 組上升，12 組 USD/JPY 中有 10 組下降，都指向美元走弱。美元債換回本幣能留下多少收益，還要扣除未避險部分的匯損與已避險部分的成本。</p></li><li class="highlight" data-chapter="scenarios"><a class="highlight-link" href="#scenarios"><span class="highlight-chapter"><span class="chapter-number" data-i18n-skip>08</span> <span data-i18n-unit>情境與資產配置</span></span><strong class="highlight-thesis" data-i18n-unit>通膨衝擊下，公債的避險效果可能消失</strong></a><p class="highlight-support">需求放緩會推低預期短率，利多公債。若通膨上升或長券增發同時壓低股價，美債殖利率反而可能走高。持有公司債還要算一筆，利差擴大多少會抵銷公債上漲的收益？</p></li><li class="highlight" data-chapter="private"><a class="highlight-link" href="#private"><span class="highlight-chapter"><span class="chapter-number" data-i18n-skip>09</span> <span data-i18n-unit>私募與結構融資</span></span><strong class="highlight-thesis" data-i18n-unit>私募溢酬要等現金到帳才算數</strong></a><p class="highlight-support">25 則研究觀點中，15 則聚焦擔保與結構。延後還本會拉長資金占用時間。若連利息也滾入本金，帳面收益可能維持，能再投資的現金卻已減少。</p></li></ol></section>
 </section>
 <section id="macro" class="chapter story" data-depth="research"><header class="story-head"><div class="kicker"><span class="chapter-number" data-i18n-skip>02</span> <span data-i18n-unit>總經與貨幣政策 <i>/</i> Global Macro &amp; Monetary Policy</span></div><h2>會後樣本與 Fed 點陣圖只差半碼</h2><p>12 月決議將利率上限升至 4.25%。點陣圖顯示明年底還有兩碼空間。會後預測多看利率走高，短券投資人更在意下一次升息是在一月，還是要等到春季。<sup class="note-ref" id="cite-ref-1" data-note="Federal Reserve issues FOMC statement · 2026-12-09 · FOMC statement, paragraph 1"><a href="#endnotes" aria-label="註釋 1">1</a><template><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener" data-g-cite="">Federal Reserve issues FOMC statement ↗</a> · 2026-12-09 · FOMC statement, paragraph 1</template></sup><sup class="note-ref" id="cite-ref-2" data-note="Summary of Economic Projections, December 2026 · 2026-12-09 · Table 1 / Figure 2"><a href="#endnotes" aria-label="註釋 2">2</a><template><a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm" target="_blank" rel="noopener" data-g-cite="">Summary of Economic Projections, December 2026 ↗</a> · 2026-12-09 · Table 1 / Figure 2</template></sup><sup class="note-ref" id="cite-ref-3" data-note="FOMC Hikes Again, Dot Plot Points to Multiple Rate Hikes Next Year · 2026-12-09 · p.2"><a href="#endnotes" aria-label="註釋 3">3</a><template><a href="https://www.pnc.com/content/dam/pnc-com/pdf/aboutpnc/EconomicReports/EconomicUpdates/2026/PNC_Economics_Research_FOMC_09_December_2026.pdf" target="_blank" rel="noopener" data-g-cite="">FOMC Hikes Again, Dot Plot Points to Multiple Rate Hikes Next Year ↗</a> · 2026-12-09 · p.2</template></sup><sup class="note-ref" id="cite-ref-4" data-note="2026 closes on growth resilience and tighter monetary policy · 2026-12-11 · pp.1–3"><a href="#endnotes" aria-label="註釋 4">4</a><template><a href="https://www.rbc.com/en/economics/financial-markets-monthly/2026-closes-on-growth-resilience-and-tighter-monetary-policy/" target="_blank" rel="noopener" data-g-cite="">2026 closes on growth resilience and tighter monetary policy ↗</a> · 2026-12-11 · pp.1–3</template></sup></p></header>
@@ -5538,7 +5718,7 @@ const outlookArt = (data => {
 <template data-piece="3"></template>
 </div>
 <div class="essay-step" data-beat="issuers-3" id="read-issuers-3"><h4>發行人的範圍也會改變總量</h4>
-<p class="essence" data-i18n-unit>公開債看新券折讓，結構融資看擔保與回款。RBC BlueBay 估 2027 年 AI 相關 IG 發債逾 5,000 億美元。MS Research 的 9,400 億美元則涵蓋晶片等結構融資。</p>
+<p class="essence" data-i18n-unit>AI 相關融資估計從約 3,000 億到 9,400 億美元，涵蓋範圍不同，不能直接比大小。DB 估全球大型雲端商 IG 發債 2,800 至 3,200 億，GS Research 估五大雲端商全球直接 IG 約 4,400 億，RBC BlueBay 估美國 AI 相關 IG 逾 5,000 億。MS Research 把晶片等結構融資也算進來，約 9,400 億。公開債看新券折讓，結構融資看擔保與回款。</p>
 <template data-piece="4"></template>
 </div>
 <div class="essay-step" data-beat="issuers-4" id="read-issuers-4"><h4>發債當日，長債殖利率也有變化</h4>
@@ -5784,7 +5964,7 @@ const outlookArt = (data => {
 <p class="body-copy">美元短期支撐來自實質利差。ING 指出會後兩年期美元實質交換利率已高於 2.60%，UBS CIO 也看美元支撐延續到第一季。以台幣計價為例，若美元升值、遠期避險成本也上升，未避險本金的匯兌收益與已避險票息的淨收入可能一升一降。<sup class="note-ref" id="cite-ref-321" data-note="Fed leans hawkishly as it delivers higher rates · 2026-12-09 · FX"><a href="#endnotes" aria-label="註釋 220">220</a><template><a href="https://think.ing.com/articles/fed-leans-hawkishly-as-it-delivers-higher-rates/" target="_blank" rel="noopener" data-g-cite="">Fed leans hawkishly as it delivers higher rates ↗</a> · 2026-12-09 · FX</template></sup><sup class="note-ref" id="cite-ref-322" data-note="Weekly Key Messages · 2026-12-07 · What will central bank meetings tell us about the 2027 policy path?"><a href="#endnotes" aria-label="註釋 221">221</a><template><a href="https://www.ubs.com/global/en/wealthmanagement/insights/chief-investment-office/house-view/2026/weekly-key-messages.html" target="_blank" rel="noopener" data-g-cite="">Weekly Key Messages ↗</a> · 2026-12-07 · What will central bank meetings tell us about the 2027 policy path?</template></sup></p>
 <template data-piece="7"></template>
 <section class="scroll-essay" data-story="hedge" id="story-hedge"><div class="essay-steps">
-<div class="essay-step" data-beat="unhedged" id="read-unhedged"><h4>同樣的美元報酬，換回台幣有賺有賠</h4><p>以 ING 的 2026 年底 USD/TWD 預測 32.50 為起點，假設美元債本幣年報酬為 5.00%。若匯率收在 30.50，未避險的台幣報酬為 -1.46%。若收在 32.00，則有 3.38%。<sup class="note-ref" id="cite-ref-323" data-note="ING · FX Outlook 2027 · 2026-11 · p.52"><a href="#endnotes" aria-label="註釋 222">222</a><template><a href="https://think.ing.com/uploads/reports/FX_Outlook_2027.pdf#page=52" target="_blank" rel="noopener" data-g-cite="">ING · FX Outlook 2027 ↗</a> · 2026-11 · p.52</template></sup><sup class="note-ref" id="cite-ref-324" data-note="Westpac Market Outlook December 2026 &amp; January 2027 · 2026-12-11 · p.33"><a href="#endnotes" aria-label="註釋 212">212</a><template><a href="https://www.westpaciq.com.au/economics/2026/12/westpac-market-outlook-december-2026" target="_blank" rel="noopener" data-g-cite="">Westpac Market Outlook December 2026 &amp; January 2027 ↗</a> · 2026-12-11 · p.33</template></sup><sup class="note-ref" id="cite-ref-325" data-note="DB · World Outlook 2027 · 2026-11-23 · p.9"><a href="#endnotes" aria-label="註釋 223">223</a><template><a href="https://assets.realclear.com/files/2026/11/2966_26_11_23_world_outlook_2027_great_expectations_but_risky.pdf" target="_blank" rel="noopener" data-g-cite="">DB · World Outlook 2027 ↗</a> · 2026-11-23 · p.9</template></sup></p></div>
+<div class="essay-step" data-beat="unhedged" id="read-unhedged"><h4>同樣的美元報酬，換回台幣有賺有賠</h4><p>以 ING 的 2026 年底 USD/TWD 預測 32.50 為起點，假設美元債本幣年報酬為 5.00%。若匯率收在 30.50，未避險的台幣報酬為 −1.46%。若收在 32.00，則有 3.38%。<sup class="note-ref" id="cite-ref-323" data-note="ING · FX Outlook 2027 · 2026-11 · p.52"><a href="#endnotes" aria-label="註釋 222">222</a><template><a href="https://think.ing.com/uploads/reports/FX_Outlook_2027.pdf#page=52" target="_blank" rel="noopener" data-g-cite="">ING · FX Outlook 2027 ↗</a> · 2026-11 · p.52</template></sup><sup class="note-ref" id="cite-ref-324" data-note="Westpac Market Outlook December 2026 &amp; January 2027 · 2026-12-11 · p.33"><a href="#endnotes" aria-label="註釋 212">212</a><template><a href="https://www.westpaciq.com.au/economics/2026/12/westpac-market-outlook-december-2026" target="_blank" rel="noopener" data-g-cite="">Westpac Market Outlook December 2026 &amp; January 2027 ↗</a> · 2026-12-11 · p.33</template></sup><sup class="note-ref" id="cite-ref-325" data-note="DB · World Outlook 2027 · 2026-11-23 · p.9"><a href="#endnotes" aria-label="註釋 223">223</a><template><a href="https://assets.realclear.com/files/2026/11/2966_26_11_23_world_outlook_2027_great_expectations_but_risky.pdf" target="_blank" rel="noopener" data-g-cite="">DB · World Outlook 2027 ↗</a> · 2026-11-23 · p.9</template></sup></p></div>
 <div class="essay-step" data-beat="halfhedged" id="read-halfhedged"><h4>避險一半，先看最差結果能否轉正</h4><p>固定換匯年成本為 2.00%，只對避險部位收取。避險一半後，台幣報酬低端回升到 0.77%，高端收斂到 3.19%。承擔的匯率風險減半，也少了美元走強時的部分收益。</p></div>
 <div class="essay-step" data-beat="neutral" id="read-neutral"><h4>哪個匯率下，避險與不避險打平？</h4><p>全額避險的示意報酬為 3.00%。年底 USD/TWD 低於 31.88 時，全額避險較有利。高於這一點，未避險較有利。下方可調整換匯成本，觀察各家預測下的台幣報酬。</p></div>
 </div></section>
@@ -6112,8 +6292,9 @@ WBC-OUT-NOV · 核對官方原文／已被更新" data-institution="Westpac" dat
 <p class="tools-link"><a href="#tools-private"><span data-i18n-unit>看更多數字</span> → <span data-i18n-unit>數據與工具</span> › <span data-i18n-unit>CRE 固定利率借款成本</span></a></p>
 <a class="segue" href="#appendix"><b aria-hidden="true">↗</b><span data-i18n-unit>回到原始預測，核對同一期間的樣本與分歧。</span><i aria-hidden="true">→</i></a>
 </section>
-<div id="more-report"></div>
-</main><script type="application/json" id="report-data"></script><script id="site-parts" type="application/json">{"chapters":{"macro":"modules/macro.33a3dbcd31947f62.json","rates":"modules/rates.b519aa1550f35886.json","credit":"modules/credit.5273f5b938342ec9.json","ai":"modules/ai.ca909d9a44704e8a.json","fiscal":"modules/fiscal.77c49b6f2904459e.json","fx":"modules/fx.d4bc5c18c5bba082.json","scenarios":"modules/scenarios.2329e4a933e7c3dd.json","private":"modules/private.7ce9f10e72b3b3b3.json"},"data":["modules/observations.47886518eace33db.json","modules/consensus.09da9727fe4f1c38.json","modules/research.d0cd41648c6a7a44.json","modules/views.9fa058932214e897.json"],"backup":"modules/image-backup.a69ce18191f8b887.json","styles":"modules/styles.bfcf910fcc6b2bce.css","ux-layer":"modules/ux-layer.1a06c7f009971f0b.css","card-export":"modules/card-export.7940db100727c57b.css","appendix":"modules/appendix.107e508ce4b28c08.html","reader":"modules/reader.b45201ba356ed736.js","engine":"modules/markets.2c19fc401315e293.js","export":"modules/export.9aae4472e7c0a9c0.js","images":["chart-images/abn.e988ab76fe018070.png","chart-images/gs.807ae184213a5d9f.png","chart-images/jpm-funding.d6f6175b3e08d6ef.png","chart-images/jpm-eur.957a5bce286b64bb.png","chart-images/jpm-gbp.d5fe37fe2a16871d.png","chart-images/ing.f3c54de25eacca35.png","chart-images/fed-ai.f81a58d23a2f4ac7.png","chart-images/fed-ins.79a8f9fbfd64cb39.png","chart-images/ecb-eur-ig.472f7295ecef6e37.png","chart-images/westpac-fx.03e2f42ab7315707.png","chart-images/cathay-hedge.c2dea5b868ae1df3.png","chart-images/gs-g4-supply.97f7e3427576b939.png","chart-images/tbac-ai.283f45bc26dc7ea5.png"]}</script><script>/* The cover is live already. Keep the article readable while the optional
+<div id="more-report"></div><noscript><section id="appendix" class="chapter appendix"><section id="workbench" class="appendix-block" aria-labelledby="workbench-title"><h2 class="appendix-title" id="workbench-title">數據工作台</h2><p class="appendix-lead">各章的比較圖與原值表。先選指標，再選期間或口徑。同一張圖上的機構預測都計入統計，每家每期一筆；空心點為參考值、同機構另一筆或非預測，不計入家數與中位數。</p><div class="workbench-toolbar"><nav class="workbench-nav" aria-label="數據工作台"><a id="tools-macro-tab" href="#tools-macro"><span data-i18n-unit>總經與貨幣政策</span><span class="workbench-tab-count" data-i18n-unit>6 張圖</span></a><a id="tools-rates-tab" href="#tools-rates"><span data-i18n-unit>利率與殖利率曲線</span><span class="workbench-tab-count" data-i18n-unit>8 張圖</span></a><a id="tools-credit-tab" href="#tools-credit"><span data-i18n-unit>信用利差與違約</span><span class="workbench-tab-count" data-i18n-unit>3 張圖</span></a><a id="tools-ai-tab" href="#tools-ai"><span data-i18n-unit>AI 投資與融資</span><span class="workbench-tab-count" data-i18n-unit>3 張圖</span></a><a id="tools-fiscal-tab" href="#tools-fiscal"><span data-i18n-unit>歐洲、財政供給與能源</span><span class="workbench-tab-count" data-i18n-unit>3 張圖</span></a><a id="tools-fx-tab" href="#tools-fx"><span data-i18n-unit>匯率、日本與亞洲</span><span class="workbench-tab-count" data-i18n-unit>3 張圖</span></a><a id="tools-scenarios-tab" href="#tools-scenarios"><span data-i18n-unit>情境與資產配置</span><span class="workbench-tab-count" data-i18n-unit>1 張圖</span></a><a id="tools-private-tab" href="#tools-private"><span data-i18n-unit>私募與結構融資</span><span class="workbench-tab-count" data-i18n-unit>1 張圖</span></a></nav><nav class="workbench-charts" data-panel="tools-macro" aria-label="本章圖表" hidden><a href="#chart-gdp">GDP 熱圖</a><a href="#chart-macroData">總經明細</a><a href="#chart-intlPolicy">各國政策利率</a><a href="#chart-fedPaths">Fed 路徑</a><a href="#chart-asiaMacro">亞洲總經</a><a href="#chart-developedMacro">已開發市場總經</a></nav><nav class="workbench-charts" data-panel="tools-rates" aria-label="本章圖表" hidden><a href="#chart-curve">美債曲線</a><a href="#chart-slope">美債期限利差</a><a href="#chart-ratesEnd">年底殖利率</a><a href="#chart-intlBonds">各國長債</a><a href="#chart-intlBondPaths">各國長債路徑</a><a href="#chart-intlSwaps">利率交換</a><a href="#chart-treasuryPaths">美債殖利率路徑</a><a href="#chart-slopePaths">期限利差路徑</a></nav><nav class="workbench-charts" data-panel="tools-credit" aria-label="本章圖表" hidden><a href="#chart-credit">利差與壓力</a><a href="#chart-creditForecasts">信用預測</a><a href="#chart-supplyForecasts">信用債供給</a></nav><nav class="workbench-charts" data-panel="tools-ai" aria-label="本章圖表" hidden><a href="#chart-capex">AI 資本支出</a><a href="#chart-aiPath">支出與發債路徑</a><a href="#chart-capital">累積資金結構</a></nav><nav class="workbench-charts" data-panel="tools-fiscal" aria-label="本章圖表" hidden><a href="#chart-sovereign">歐洲主權利差</a><a href="#chart-energyForecasts">能源預測</a><a href="#chart-commodityForecasts">商品預測</a></nav><nav class="workbench-charts" data-panel="tools-fx" aria-label="本章圖表" hidden><a href="#chart-majorFxPaths">主要匯率路徑</a><a href="#chart-fxForecasts">匯率預測</a><a href="#chart-equityForecasts">股指預測</a></nav></div><section class="workbench" id="tools-macro" aria-labelledby="tools-macro-title"><header><p class="kicker"><span class="chapter-number" data-i18n-skip>02</span> <span data-i18n-unit>總經與貨幣政策</span></p><h3 id="tools-macro-title">GDP、台灣預測與機構明細</h3><a class="workbench-back" href="#macro">回到本章 ↑</a></header><ul class="workbench-static-charts"><li>GDP 熱圖</li><li>總經明細</li><li>各國政策利率</li><li>Fed 路徑</li><li>亞洲總經</li><li>已開發市場總經</li></ul><div class="grid two"><div id="chart-gdp" data-chart="gdp"></div><div id="chart-macroData" data-chart="macroData"></div><div id="chart-intlPolicy" data-chart="intlPolicy"></div><div id="chart-fedPaths" data-chart="fedPaths"></div><div id="chart-asiaMacro" data-chart="asiaMacro"></div><div id="chart-developedMacro" data-chart="developedMacro"></div></div></section><section class="workbench" id="tools-rates" aria-labelledby="tools-rates-title"><header><p class="kicker"><span class="chapter-number" data-i18n-skip>03</span> <span data-i18n-unit>利率與殖利率曲線</span></p><h3 id="tools-rates-title">美債曲線、期限利差與年底點位</h3><a class="workbench-back" href="#rates">回到本章 ↑</a></header><ul class="workbench-static-charts"><li>美債曲線</li><li>美債期限利差</li><li>年底殖利率</li><li>各國長債</li><li>各國長債路徑</li><li>利率交換</li><li>美債殖利率路徑</li><li>期限利差路徑</li></ul><div class="grid two"><div id="chart-curve" data-chart="curve"></div><div id="chart-slope" data-chart="slope"></div><div id="chart-ratesEnd" data-chart="ratesEnd"></div><div id="chart-intlBonds" data-chart="intlBonds"></div><div id="chart-intlBondPaths" data-chart="intlBondPaths"></div><div id="chart-intlSwaps" data-chart="intlSwaps"></div><div id="chart-treasuryPaths" data-chart="treasuryPaths"></div><div id="chart-slopePaths" data-chart="slopePaths"></div></div></section><section class="workbench" id="tools-credit" aria-labelledby="tools-credit-title"><header><p class="kicker"><span class="chapter-number" data-i18n-skip>04</span> <span data-i18n-unit>信用利差與違約</span></p><h3 id="tools-credit-title">全球違約樣本、區域利差及機構明細</h3><a class="workbench-back" href="#credit">回到本章 ↑</a></header><ul class="workbench-static-charts"><li>利差與壓力</li><li>信用預測</li><li>信用債供給</li></ul><div class="grid two"><div id="chart-credit" data-chart="credit"></div><div id="chart-creditForecasts" data-chart="creditForecasts"></div><div id="chart-supplyForecasts" data-chart="supplyForecasts"></div></div></section><section class="workbench" id="tools-ai" aria-labelledby="tools-ai-title"><header><p class="kicker"><span class="chapter-number" data-i18n-skip>05</span> <span data-i18n-unit>AI 投資與融資</span></p><h3 id="tools-ai-title">Capex、年度發債與多年資金結構</h3><a class="workbench-back" href="#ai">回到本章 ↑</a></header><ul class="workbench-static-charts"><li>AI 資本支出</li><li>支出與發債路徑</li><li>累積資金結構</li></ul><div class="grid two"><div id="chart-capex" data-chart="capex"></div><div id="chart-aiPath" data-chart="aiPath"></div><div id="chart-capital" data-chart="capital"></div></div></section><section class="workbench" id="tools-fiscal" aria-labelledby="tools-fiscal-title"><header><p class="kicker"><span class="chapter-number" data-i18n-skip>06</span> <span data-i18n-unit>歐洲、財政供給與能源</span></p><h3 id="tools-fiscal-title">歐洲主權利差與原油價格預測</h3><a class="workbench-back" href="#fiscal">回到本章 ↑</a></header><ul class="workbench-static-charts"><li>歐洲主權利差</li><li>能源預測</li><li>商品預測</li></ul><div class="grid two"><div id="chart-sovereign" data-chart="sovereign"></div><div id="chart-energyForecasts" data-chart="energyForecasts"></div><div id="chart-commodityForecasts" data-chart="commodityForecasts"></div></div></section><section class="workbench" id="tools-fx" aria-labelledby="tools-fx-title"><header><p class="kicker"><span class="chapter-number" data-i18n-skip>07</span> <span data-i18n-unit>匯率、日本與亞洲</span></p><h3 id="tools-fx-title">主要匯率季度路徑、其他幣別與股指預測</h3><a class="workbench-back" href="#fx">回到本章 ↑</a></header><ul class="workbench-static-charts"><li>主要匯率路徑</li><li>匯率預測</li><li>股指預測</li></ul><div class="grid two"><div id="chart-majorFxPaths" data-chart="majorFxPaths"></div><div id="chart-fxForecasts" data-chart="fxForecasts"></div><div id="chart-equityForecasts" data-chart="equityForecasts"></div></div></section><section class="workbench" id="tools-scenarios" aria-labelledby="tools-scenarios-title"><header><p class="kicker"><span class="chapter-number" data-i18n-skip>08</span> <span data-i18n-unit>情境與資產配置</span></p><h3 id="tools-scenarios-title">長期預期報酬與相關矩陣</h3><a class="workbench-back" href="#scenarios">回到本章 ↑</a></header><ul class="workbench-static-charts"><li>長期報酬假設</li></ul><div class="grid two"><div id="chart-cma" data-chart="cma"></div></div><details id="jpm-matrix" class="matrix-tools toolshelf"><summary>查詢 JPM EUR／GBP 矩陣</summary><div id="jpm-matrix-controls"></div></details></section><section class="workbench" id="tools-private" aria-labelledby="tools-private-title"><header><p class="kicker"><span class="chapter-number" data-i18n-skip>09</span> <span data-i18n-unit>私募與結構融資</span></p><h3 id="tools-private-title">CRE 固定利率借款成本</h3><a class="workbench-back" href="#private">回到本章 ↑</a></header><ul class="workbench-static-charts"><li>CRE 借款成本</li></ul><div class="grid two"><div id="chart-cre" data-chart="cre"></div></div></section></section>
+</section></noscript>
+</main><script type="application/json" id="report-data"></script><script id="site-parts" type="application/json">{"chapters":{"macro":"modules/macro.33a3dbcd31947f62.json","rates":"modules/rates.b519aa1550f35886.json","credit":"modules/credit.5273f5b938342ec9.json","ai":"modules/ai.ca909d9a44704e8a.json","fiscal":"modules/fiscal.77c49b6f2904459e.json","fx":"modules/fx.d4bc5c18c5bba082.json","scenarios":"modules/scenarios.2329e4a933e7c3dd.json","private":"modules/private.7ce9f10e72b3b3b3.json"},"data":["modules/observations.47886518eace33db.json","modules/consensus.09da9727fe4f1c38.json","modules/research.d0cd41648c6a7a44.json","modules/views.da6fb17b202ac899.json"],"backup":"modules/image-backup.a69ce18191f8b887.json","styles":"modules/styles.10f7ce3600fb09ee.css","ux-layer":"modules/ux-layer.632831e0fc2c6364.css","card-export":"modules/card-export.7940db100727c57b.css","appendix":"modules/appendix.f7ed5f6cee826849.html","reader":"modules/reader.f9474e26c973b460.js","engine":"modules/markets.98e7e4adf679575e.js","export":"modules/export.9aae4472e7c0a9c0.js","images":["chart-images/abn.e988ab76fe018070.png","chart-images/gs.807ae184213a5d9f.png","chart-images/jpm-funding.d6f6175b3e08d6ef.png","chart-images/jpm-eur.957a5bce286b64bb.png","chart-images/jpm-gbp.d5fe37fe2a16871d.png","chart-images/ing.f3c54de25eacca35.png","chart-images/fed-ai.f81a58d23a2f4ac7.png","chart-images/fed-ins.79a8f9fbfd64cb39.png","chart-images/ecb-eur-ig.472f7295ecef6e37.png","chart-images/westpac-fx.03e2f42ab7315707.png","chart-images/cathay-hedge.c2dea5b868ae1df3.png","chart-images/gs-g4-supply.97f7e3427576b939.png","chart-images/tbac-ai.283f45bc26dc7ea5.png"]}</script><script>/* The cover is live already. Keep the article readable while the optional
    research controls are loading, including on slow or restricted networks. */
 (()=>{
   'use strict';
@@ -6148,17 +6329,27 @@ WBC-OUT-NOV · 核對官方原文／已被更新" data-institution="Westpac" dat
   }
   window.outlookBackup=()=>get(files.backup);
   const chapters=Object.keys(files.chapters);
-  const target=()=>byId(location.hash.slice(1).split('?')[0]);
+  const query=new URLSearchParams(location.search);
+  const target=()=>byId(location.hash?location.hash.slice(1).split('?')[0]:
+    'theme-'+query.get('theme'));
   // A direct chapter jump may precede the inserted chapter navigation.
   // Re-align it after layout only if the user hasn't already moved on.
-  const destination=()=>target()?.matches('.chapter.story,.inline-chart,.plate,[data-story],.topic,[data-chart]')?target():null;
-  let seeking=Boolean(location.hash);
-  function cancelJump(){seeking=false;}
-  const gestures=['wheel','touchstart','pointerdown','keydown','pagehide'];
-  for(const event of gestures)window.addEventListener(event,cancelJump,{passive:true,capture:true});
-  function alignChapter(){
-    if(seeking)destination()?.scrollIntoView({block:'start',behavior:'instant'});
+  const destination=()=>{
+    const element=target();
+    return element?.matches('.chapter.story,.inline-chart,.plate,[data-story],.topic,[data-chart]')&&
+      !element.closest('#workbench')?element:null;
+  };
+  let anchor;
+  function trackAnchor(href=location.href){
+    anchor?.abort();
+    const controller=anchor=new AbortController();
+    for(const type of ['wheel','touchstart','pointerdown','keydown','pagehide'])
+      window.addEventListener(type,()=>controller.abort(),{once:true,passive:true,capture:true,signal:controller.signal});
+    window.addEventListener('popstate',()=>{
+      if(location.href!==href)controller.abort();
+    },{signal:controller.signal});
   }
+  if(location.hash||query.has('theme'))trackAnchor();
   const preload=key=>get(files.chapters[key]);
   const ready=script(files.reader).catch(()=>script(files.reader)).then(()=>{
     if(!window.readingArt)throw Error('Reader unavailable');
@@ -6197,7 +6388,7 @@ WBC-OUT-NOV · 核對官方原文／已被更新" data-institution="Westpac" dat
   // Preserve the visible paragraph while the supporting figures and
   // navigation arrive. Cancel on actual reader input, including Back.
   function keepPlace(){
-    if(scrollY<20||!root.classList.contains('read-main')||en||openingFull||queued||location.hash)return ()=>{};
+    if(scrollY<20||!root.classList.contains('read-main')||en||openingFull||queued||location.hash||query.has('theme'))return ()=>{};
     const line=innerHeight*(innerWidth<=820?.73:.5);
     let mark;
     for(const x of [.68,.4,.92]){
@@ -6258,14 +6449,7 @@ WBC-OUT-NOV · 核對官方原文／已被更新" data-institution="Westpac" dat
     attachExports();
     if(openingFull)window.outlookReading.setFull(true);
     if(queued?.isConnected)queued.click();
-    // A deep link can reference content that was absent when the reader
-    // started. Wait for the full layout, then release the anchor promptly.
-    requestAnimationFrame(()=>requestAnimationFrame(alignChapter));
-    setTimeout(()=>{
-      alignChapter();
-      cancelJump();
-      for(const event of gestures)window.removeEventListener(event,cancelJump,true);
-    },240);
+    if(anchor)window.outlookAlignReaderAnchor(destination,anchor,!location.hash&&query.has('theme'));
     doc.dispatchEvent(new Event('outlook:ready'));
   }
   function start(){
@@ -6279,17 +6463,18 @@ WBC-OUT-NOV · 核對官方原文／已被更新" data-institution="Westpac" dat
   for(const id of chapters)observer?.observe(byId(id));
   doc.addEventListener('outlook:ready',()=>observer?.disconnect(),{once:true});
   doc.addEventListener('click',e=>{
-    if(done||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;
-    const el=e.target.closest('a[href^="#"],button');
-    if(!el||el.closest('.cover-curve,.load-progress,.story-controls .story-page')||el.matches('.story-page'))return;
+    if(done||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    const el=e.target.closest('a[href^="#"],a[data-compare-metric],button');
+    if(!el||el.closest('.cover-curve,.load-progress,.story-controls .story-page')||el.matches('.story-page,.cover-endpoint'))return;
     if(el.closest('#quick-view')){
       e.preventDefault();e.stopImmediatePropagation();
       if(el.hasAttribute('data-open-full')){openingFull=true;start();message(false);}
       return;
     }
     start();
-    if(el.matches('a')&&byId(el.hash.slice(1))&&!el.hash.startsWith('#read-')){
-      seeking=true;
+    if(el.matches('a:not([data-compare-metric])')&&byId(el.hash.slice(1))&&!el.hash.startsWith('#read-')){
+      // The default click updates the fragment after this capture handler.
+      trackAnchor(el.href);
       return;
     }
     e.preventDefault();e.stopImmediatePropagation();queued=el;message(false);
@@ -6307,7 +6492,6 @@ WBC-OUT-NOV · 核對官方原文／已被更新" data-institution="Westpac" dat
   },{passive:true});
   window.addEventListener('hashchange',start,{once:true});
   window.addEventListener('beforeprint',start,{once:true});
-  const query=new URLSearchParams(location.search);
   if(location.hash||query.has('read')||query.has('lang')||query.has('inst')||query.has('theme')||
       root.hasAttribute('data-i18n-loading')||outlookCompat.useStatic)start();
   else approach();
